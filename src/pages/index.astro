@@ -1,1006 +1,549 @@
----
-import '../styles/global.css';
-
-import content from '../content/siteContent.json';
-
-const footer = content.site.footer;
-const whatsappNumber = footer.phone.replace(/\D/g, '');
-const whatsappHref = `https://wa.me/${whatsappNumber}`;
-const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footer.address)}`;
----
-
+<!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="description" content="Descubrí una nueva forma de gestionar tu información de manera simple, ágil y segura. Diseñamos un sistema para hacer tu experiencia más eficiente y ordenada." />
-		<title>DC Smart - Tu rentabilidad, nuestra Gestión</title>
-		<style>	
-			.splash-screen {
-				position: fixed;
-				inset: 0;
-				z-index: 9999;
-				background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				transition: opacity 0.6s ease, visibility 0.6s ease;
-			}
-			.splash-screen.hidden {
-				opacity: 0;
-				visibility: hidden;
-			}
-			.splash-logo {
-				animation: pulse-scale 1.5s ease-in-out infinite;
-			}
-			@keyframes pulse-scale {
-				0%, 100% { transform: scale(1); opacity: 0.8; }
-				50% { transform: scale(1.05); opacity: 1; }
-			}
-			.page-content {
-				opacity: 0;
-				transform: translateY(20px);
-				transition: opacity 0.8s ease, transform 0.8s ease;
-			}
-			.page-content.visible {
-				opacity: 1;
-				transform: translateY(0);
-			}
-			section {
-				opacity: 1;
-				transform: translateY(0);
-			}
-		</style>
-	</head>
-	<body>
-		<div id="splash" class="splash-screen">
-			<img src="/images/logos/logo-sin-fondo-2.gif" alt="DC Smart" class="splash-logo h-[40vh] md:h-[50vh]" />
-		</div>
-		<section id="inicio" class="relative min-h-[100vh] bg-cover bg-center bg-no-repeat" style="background-image: url('/images/home/bg-home.png');">
-			<nav class="relative z-50 w-full">
-				<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 py-4 md:py-6">
-					<div class="flex items-center justify-between">
-						<div class="flex items-center">
-							<img src="/images/home/logo-home-header.png" alt="DC Smart Logo" class="h-16 md:h-28" />
-						</div>
-						
-						<!-- Mobile menu button -->
-						<button 
-							id="home-mobile-menu-btn" 
-							class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
-							aria-label="Abrir menú"
-						>
-							<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path id="home-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-							</svg>
-						</button>
-						
-						<div class="hidden md:flex items-center gap-2">
-							<a href="#inicio" class="text-white text-sm font-medium tracking-wider px-5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-colors">INICIO</a>
-							<a href="/nosotros" class="text-white text-sm font-medium tracking-wider px-5 py-2 hover:text-white/80 transition-colors">NOSOTROS</a>
-							<a href="/dc-smart" class="text-white text-sm font-medium tracking-wider px-5 py-2 hover:text-white/80 transition-colors">DC SMART</a>
-							<a href="/#servicios" class="text-white text-sm font-medium tracking-wider px-5 py-2 hover:text-white/80 transition-colors">SERVICIOS</a>
-							<a href="/#alianzas" class="text-white text-sm font-medium tracking-wider px-5 py-2 hover:text-white/80 transition-colors">ALIANZAS</a>
-							<a href="/contacto" class="text-white text-sm font-medium tracking-wider px-5 py-2 hover:text-white/80 transition-colors">CONTACTO</a>
-						</div>
-					</div>
-					
-					<!-- Mobile menu -->
-					<div id="home-mobile-menu" class="hidden md:hidden mt-4 pb-4 bg-[#1a2535]/95 backdrop-blur-md rounded-2xl border border-white/10 overflow-hidden">
-						<div class="flex flex-col">
-							<a href="#inicio" class="text-white text-sm font-medium tracking-wider px-6 py-4 transition-colors border-b border-white/10 bg-white/10">INICIO</a>
-							<a href="/nosotros" class="text-white text-sm font-medium tracking-wider px-6 py-4 transition-colors border-b border-white/10 hover:text-white/80">NOSOTROS</a>
-							<a href="/dc-smart" class="text-white text-sm font-medium tracking-wider px-6 py-4 transition-colors border-b border-white/10 hover:text-white/80">DC SMART</a>
-							<a href="/#servicios" class="text-white text-sm font-medium tracking-wider px-6 py-4 transition-colors border-b border-white/10 hover:text-white/80">SERVICIOS</a>
-							<a href="/#alianzas" class="text-white text-sm font-medium tracking-wider px-6 py-4 transition-colors border-b border-white/10 hover:text-white/80">ALIANZAS</a>
-							<a href="/contacto" class="text-white text-sm font-medium tracking-wider px-6 py-4 transition-colors hover:text-white/80">CONTACTO</a>
-						</div>
-					</div>
-				</div>
-			</nav>
-
-			<div class="relative max-w-7xl mx-auto px-4 sm:px-8 md:px-16 pt-16 md:pt-40 pb-16 md:pb-32">
-				<div class="max-w-4xl relative bottom-10">
-					<h1 class="text-3xl sm:text-4xl md:text-6xl lg:text-[5rem] font-bold leading-tight text-white mb-6 md:mb-8 animate-fade-in-up">
-						Tu rentabilidad,<br />
-						nuestra <span class="text-[#c9b086] italic">Gestión</span>
-					</h1>
-					<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-block mb-8 text-sm font-semibold tracking-wider px-6 py-2.5 rounded-full border-2 border-white bg-transparent text-white hover:bg-white hover:text-slate-800 hover:scale-105 transition-all duration-100 animate-fade-in-up delay-200" style="opacity: 0; animation-fill-mode: forwards;">
-						CONTACTANOS
-					</a>
-					<p class="text-white/80 text-lg md:text-xl leading-relaxed tracking-wider mb-8 md:mb-12 max-w-3xl animate-fade-in-up delay-300" style="opacity: 0; animation-fill-mode: forwards;">
-						Descubrí una nueva forma de gestionar tu información de manera simple, ágil y segura. Diseñamos un sistema para hacer tu experiencia más eficiente y ordenada.
-					</p>
-				</div>
-			</div>
-		</section>
-
-		<main>
-			<section id="nosotros" class="py-12 md:py-20 bg-white">
-				<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16">
-							<div class="max-w-4xl">
-							<h2 class="text-4xl sm:text-6xl md:text-8xl font-bold italic text-[#c9b086] mb-6 md:mb-12 tracking-wide scroll-animate">NEGOCIOS</h2>
-							
-							<h3 class="text-xl md:text-2xl font-bold text-[#515151] mb-6 leading-snug scroll-animate" data-delay="100">
-								En <span class="italic">DC MANAGEMENT</span>, acompañamos a empresas y emprendimientos con un enfoque integral de gestión.
-							</h3>
-							
-							<p class="text-black text-base leading-relaxed scroll-animate" data-delay="200">
-								Brindamos un servicio continuo y personalizado que combina análisis, control y administración, 
-								adaptado a las necesidades reales de cada negocio.
-							</p>
-						</div>
-					<div class="grid gap-16 items-start">
-				
-						
-						<!-- Mobile: Auto-scrolling carousel -->
-						<div class="md:hidden mt-8 overflow-hidden">
-							<div class="logos-carousel flex gap-6 items-center">
-								<img src="/images/negocios/aldos.png" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/ancora.png" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/basa.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/basa2.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/chd.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/dogg.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/evelia.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/galgos.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/grand.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/grandanzon.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/laalacena.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/lafuerza.png" alt="" class="h-12 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/lucero.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/mona.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/nuvola.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/revolver.png" alt="" class="h-12 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/roma.png" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/sandwich.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/tiamo.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/togca.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/togpi.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-						<img src="/images/negocios/3monos.png" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/ada.png" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/condarco.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/la-uat.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/nicky.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/tita.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-								<!-- Duplicated for seamless loop -->
-								<img src="/images/negocios/aldos.png" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/ancora.png" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/basa.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/basa2.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/chd.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/dogg.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/evelia.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/galgos.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/grand.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/grandanzon.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/laalacena.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/lafuerza.png" alt="" class="h-12 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/lucero.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/mona.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/nuvola.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/revolver.png" alt="" class="h-12 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/roma.png" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/sandwich.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/tiamo.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/togca.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-								<img src="/images/negocios/togpi.webp" alt="" class="h-24 w-auto object-contain grayscale opacity-70" />
-						<img src="/images/negocios/3monos.png" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/ada.png" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/condarco.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/la-uat.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/nicky.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-						<img src="/images/negocios/tita.jpg" alt="" class="h-16 w-auto object-contain grayscale opacity-70 rounded-[100%]" />
-							</div>
-						</div>
-						
-						<!-- Desktop: Marquee logos -->
-						<div class="hidden md:block overflow-hidden">
-							<div class="marquee-logos flex gap-12 items-center">
-								<img src="/images/negocios/aldos.png" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/ancora.png" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/basa.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/basa2.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-
-								<img src="/images/negocios/chd.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/dogg.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/evelia.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/galgos.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/grand.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/grandanzon.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-						<img src="/images/negocios/3monos.png" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/ada.png" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/condarco.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-								<!-- Duplicated -->
-								<img src="/images/negocios/aldos.png" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/ancora.png" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/basa.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/basa2.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/chd.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/dogg.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/evelia.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/galgos.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/grand.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/grandanzon.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-						<img src="/images/negocios/3monos.png" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/ada.png" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/condarco.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-							</div>
-							<div class="marquee-logos-reverse flex gap-12 mt-8 items-center">
-								<img src="/images/negocios/laalacena.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/lafuerza.png" alt="" class="h-14 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/lucero.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/mona.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/nuvola.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/revolver.png" alt="" class="h-14 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/roma.png" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/sandwich.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/tiamo.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-
-								<img src="/images/negocios/togca.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/togpi.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-						<img src="/images/negocios/la-uat.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/nicky.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/tita.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-								<!-- Duplicated -->
-								<img src="/images/negocios/laalacena.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/lafuerza.png" alt="" class="h-14 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/lucero.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/mona.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/nuvola.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/revolver.png" alt="" class="h-14 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/roma.png" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/sandwich.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/tiamo.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-
-								<img src="/images/negocios/togca.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-								<img src="/images/negocios/togpi.webp" alt="" class="h-28 w-auto object-contain grayscale opacity-60" />
-						<img src="/images/negocios/la-uat.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/nicky.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-						<img src="/images/negocios/tita.jpg" alt="" class="h-20 w-auto object-contain grayscale opacity-60 rounded-[100%]" />
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section id="stats" class="py-6 md:py-12 bg-white">
-				<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16">
-					<div class="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 text-center">
-						<div class="scroll-animate-scale" data-delay="0">
-							<div class="flex justify-center">
-							<p class="text-4xl sm:text-6xl md:text-7xl font-bold mb-2 text-[#c9b086]">+</p>
-								<div class="counter text-4xl sm:text-6xl md:text-7xl font-bold text-[#c9b086] mb-2" data-target="52" data-suffix="">0</div>
-							</div>
-							<div class="text-black text-sm uppercase tracking-wide">Unidades de negocio</div>
-						</div>
-						<div class="scroll-animate-scale" data-delay="150">
-							<div class="flex justify-center">
-							<p class="text-4xl sm:text-6xl md:text-7xl font-bold mb-2 text-[#c9b086]">+</p>
-								<div class="counter text-4xl sm:text-6xl md:text-7xl font-bold text-[#c9b086] mb-2" data-target="419" data-suffix=""></div>
-							</div>
-							<div class="text-black text-sm uppercase tracking-wide">Gestiones de RRHH</div>
-						</div>
-						<div class="scroll-animate-scale" data-delay="300">
-							<div class="flex justify-center">
-							<p class="text-4xl sm:text-6xl md:text-7xl font-bold mb-2 text-[#c9b086]">+</p>
-								<div class="counter text-4xl sm:text-6xl md:text-7xl font-bold text-[#c9b086] mb-2" data-target="151861" data-suffix="" data-format="true"><span class="text-[#c9b086]">+</span>0</div>
-							</div>
-							<div class="text-black text-sm uppercase tracking-wide">Órdenes procesadas</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- <section id="propuesta" class="py-24 relative overflow-hidden" style="background: linear-gradient(to bottom, #0f172a, #1e293b);">
-				<div class="max-w-7xl mx-auto px-16 relative z-10">
-					<div class="mb-16">
-						<h2 class="text-6xl md:text-8xl font-bold italic text-white/20 mb-6 tracking-wide">PROPUESTA</h2>
-						<p class="text-white/80 text-lg">Convertimos estrategia en impacto real para tu negocio</p>
-					</div>
-
-					<div class="grid grid-cols-12 gap-4 md:gap-6">
-						<div class="col-span-12 md:col-span-6 bg-gradient-to-br from-blue-600/20 to-blue-800/20 backdrop-blur-sm border border-blue-500/20 rounded-2xl p-8 hover:border-blue-500/40 transition-all duration-100">
-							<h3 class="text-2xl font-bold text-white mb-3">Herramientas Propias</h3>
-							<p class="text-white/70 leading-relaxed mb-4">Nos permite agilizar procesos y mantener los datos organizados. Esto es fundamental para generar reportes dinámicos de manera oportuna y efectiva.</p>
-							<p class="text-white/60 text-sm mb-4">Facilitan un monitoreo constante de los indicadores clave de desempeño (KPIs), con límites y flexibilidad para adaptar los flujos de datos según las necesidades.</p>
-					
-						</div>
-
-						<div class="col-span-12 md:col-span-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-100">
-							<div class="flex items-center justify-between mb-4">
-								<h3 class="text-2xl font-bold text-white">Mejora Continua</h3>
-							</div>
-							<p class="text-white/60 text-sm mb-4">Empresas mejoran con analytics</p>
-							<p class="text-white/70 leading-relaxed">Se debe realizar un monitoreo constante del desempeño del negocio y la plataforma, identificando oportunidades para mejoras estratégicas y funcionales.</p>
-						</div>
-
-						<div class="col-span-12 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-100">
-							<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-								<div class="flex-1">
-									<h3 class="text-2xl font-bold text-white mb-3">Presentaciones y Entregables</h3>
-									<p class="text-white/70 leading-relaxed">Los dashboards y reportes constituyen entregables periódicos cruciales para la gestión organizacional. Mientras que los reportes estructuran la información para identificar tendencias, los dashboards transforman datos complejos en visualizaciones dinámicas e interactivas.</p>
-								</div>
-							
-							</div>
-						</div>
-
-						<div class="col-span-12 md:col-span-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-100">
-							<div class="flex items-center gap-3 mb-4">
-								<div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
-									<svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-									</svg>
-								</div>
-								<h3 class="text-white font-semibold">Auditorías</h3>
-							</div>
-							<p class="text-white/60 text-sm leading-relaxed">Punto de inicio esencial para impulsar el siguiente paso. Ofrecemos perspectivas valiosas para evaluar el desempeño e identificar áreas de mejora.</p>
-						</div>
-
-						<div class="col-span-12 md:col-span-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-100">
-							<div class="flex items-center gap-3 mb-4">
-								<div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
-									<svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-									</svg>
-								</div>
-								<h3 class="text-white font-semibold">Procesos</h3>
-							</div>
-							<p class="text-white/60 text-sm leading-relaxed">Identificamos los procesos que necesitan optimización. Esta etapa es crucial para mejorar la eficiencia y sostenibilidad de la empresa.</p>
-						</div>
-
-						<div class="col-span-12 md:col-span-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-100">
-							<div class="flex items-center gap-3 mb-4">
-								<div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
-									<svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-									</svg>
-								</div>
-								<h3 class="text-white font-semibold">Información</h3>
-							</div>
-							<p class="text-white/60 text-sm leading-relaxed">La gestión eficaz de la información nos permite convertir datos en conocimiento accesible para facilitar decisiones estratégicas.</p>
-						</div>
-					</div>
-				</div>
-			</section> -->
-
-			<section id="servicios" class="py-12 md:py-20 relative overflow-hidden" style="background: linear-gradient(to bottom right, #334255, #2a3a4d, #1e2a3a);">
-				<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDE2YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00em0wIDI0YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00ek0xMiAxNmMwLTIuMjEgMS43OS00IDQtNHM0IDEuNzkgNCA0LTEuNzkgNC00IDQtNC0xLjc5LTQtNHptMCAyNGMwLTIuMjEgMS43OS00IDQtNHM0IDEuNzkgNCA0LTEuNzkgNC00IDQtNC0xLjc5LTQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-40"></div>
-				<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 relative z-10">
-					<div class="mb-8 md:mb-16">
-						<h2 class="text-4xl sm:text-6xl md:text-8xl font-bold italic mb-4 md:mb-6 tracking-wide text-[#c9b086] scroll-animate">SERVICIOS</h2>
-						<p class="text-white/80 text-base md:text-lg scroll-animate" data-delay="100">Soluciones integrales para potenciar tu negocio</p>
-					</div>
-					<div class="flex items-center gap-2 md:gap-4">
-						<button id="scroll-left" class="hidden md:flex flex-shrink-0 bg-white/10 backdrop-blur-md p-4 rounded-full shadow-lg hover:bg-white/20 transition-all border border-white/20 hover:scale-110 duration-100">
-							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-							</svg>
-						</button>
-
-						<div class="relative flex-1 overflow-hidden">
-							<div id="services-carousel" class="flex gap-6 overflow-x-auto scroll-smooth pb-8 scrollbar-hide">
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Auditoría Operativa</h3>
-									<p class="text-white/70 leading-relaxed">Revisión de procesos, detección de riesgos y oportunidades de mejora continua.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.1s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 0.2s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Análisis de Costos</h3>
-									<p class="text-white/70 leading-relaxed">Análisis y seguimiento por áreas, productos o unidades de negocio para optimizar recursos.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.2s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 0.4s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Consultoría Estratégica</h3>
-									<p class="text-white/70 leading-relaxed">Asesoramiento personalizado para impulsar el crecimiento y eficiencia de tu empresa.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.3s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 0.6s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Recursos Humanos</h3>
-									<p class="text-white/70 leading-relaxed">Gestión integral de personal, nóminas y procesos administrativos para optimizar tu equipo.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.4s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 0.8s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Análisis de Datos</h3>
-									<p class="text-white/70 leading-relaxed">Transformamos tus datos en insights accionables para tomar decisiones estratégicas informadas.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.5s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 1s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Gestión Financiera</h3>
-									<p class="text-white/70 leading-relaxed">Control total de tus finanzas con reportes detallados y proyecciones para maximizar tu rentabilidad.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.6s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 1.2s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Automatización</h3>
-									<p class="text-white/70 leading-relaxed">Implementación de procesos automáticos para reducir costos y aumentar la productividad.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.7s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 1.4s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Controles Internos</h3>
-									<p class="text-white/70 leading-relaxed">Diseño e implementación de sistemas de control adaptados a cada empresa.</p>
-								</div>
-
-								<div class="service-card snap-center flex-shrink-0 h-80 rounded-2xl p-6 backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl hover:shadow-white/20 transition-all duration-500 hover:scale-105 hover:bg-white/15 animate-fade-in" style="animation-delay: 0.8s;">
-									<div class="w-16 h-16 rounded-full bg-[#c9b086]/20 backdrop-blur-sm border border-[#c9b086]/30 flex items-center justify-center mb-6 shadow-lg animate-float" style="animation-delay: 1.6s;">
-										<svg class="w-8 h-8 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-										</svg>
-									</div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Gestión de Infraestructura</h3>
-									<p class="text-white/70 leading-relaxed">Evaluación y planificación de recursos materiales y humanos para tu organización.</p>
-								</div>
-							</div>
-						</div>
-
-						<button id="scroll-right" class="hidden md:flex flex-shrink-0 bg-white/10 backdrop-blur-md p-4 rounded-full shadow-lg hover:bg-white/20 transition-all border border-white/20 hover:scale-110 duration-100">
-							<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-							</svg>
-						</button>
-					</div>
-				</div>
-			</section>
-
-			<!-- Alianzas e Integraciones Section -->
-			<section id="alianzas" class="py-12 md:py-20 bg-white">
-				<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16">
-					<div class="mb-12 md:mb-16">
-						<h2 class="text-4xl sm:text-6xl md:text-8xl font-bold italic mb-4 md:mb-6 tracking-wide text-[#c9b086] scroll-animate">ALIANZAS</h2>
-						<p class="text-gray-600 text-base md:text-lg scroll-animate" data-delay="100">Conectamos con los mejores para potenciar tu negocio</p>
-					</div>
-
-					<!-- Alianzas Estratégicas -->
-					<div class="mb-16 md:mb-20">
-						<h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 md:mb-12 scroll-animate" data-delay="100">Alianzas Estratégicas</h3>
-						<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 md:gap-8 scroll-animate" data-delay="100">
-							<a href="https://taptapchef.com.ar/" target="_blank" rel="noopener noreferrer" class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/tap-tap.png" loading="lazy" alt="TapTap" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.flow-int.com/" target="_blank" rel="noopener noreferrer" class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/flowuuint.svg" loading="lazy" alt="Flow-int" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<div class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/rivemus.svg" loading="lazy" alt="Rivemus" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</div>
-							<a href="http://jumavservices.com/" target="_blank" rel="noopener noreferrer" class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/jumav.png" loading="lazy" alt="Jumav" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.ad-cap.com.ar/" target="_blank" rel="noopener noreferrer" class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/Adcap.svg" loading="lazy" alt="Ad-Cap" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.instagram.com/grupo.victum/?hl=es-la" target="_blank" rel="noopener noreferrer" class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/grupo-victum.jpg" loading="lazy" alt="Grupo Victum" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<div class="alliance-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/urresti.gif" loading="lazy" alt="Escribania Urresti" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</div>
-						</div>
-					</div>
-
-					<!-- Integraciones -->
-					<div>
-						<h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 md:mb-12 scroll-animate" data-delay="100">Integraciones</h3>
-						<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-6 md:gap-8 scroll-animate" data-delay="100">
-							<a href="https://taptapchef.com.ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/tap-tap.png" loading="lazy" alt="TapTap" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://fu.do/es-ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/fudo.svg" loading="lazy" alt="Fudo" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://nammu.com.ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/nammu.webp" loading="lazy" alt="Nammu" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://woocommerce.com/es/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/woo.svg" loading="lazy" alt="Woo Commerce" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.mercadolibre.com.ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/mercado.webp" loading="lazy" alt="Mercado Libre" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.shopify.com/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/shopify.svg" loading="lazy" alt="Shopify" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://flexxus.com.ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/flexxus.png" loading="lazy" alt="Flexxus" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.arca.gob.ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/arca.jpg" loading="lazy" alt="ARCA" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.tiendanube.com/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/tienda-nube.svg" loading="lazy" alt="Tienda Nube" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://www.provincia.gob.ar/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/provincia.png" loading="lazy" alt="Provincia" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-							<a href="https://vtex.com/" target="_blank" rel="noopener noreferrer" class="integration-logo group flex flex-col items-center justify-center p-4 transition-all duration-100">
-								<img src="/images/alianzas/vtex.svg" loading="lazy" alt="Vtex" class="h-12 md:h-16 w-auto object-contain filter grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-100" />
-							</a>
-						</div>
-					</div>
-				</div>
-			</section>
-		</main>
-
-		<footer class="bg-[#334255] text-white py-12 md:py-16">
-			<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16">
-				<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
-					<div class="sm:col-span-2 md:col-span-2 flex justify-center sm:justify-start">
-						<div class="flex items-center gap-3 mb-6">
-							<img src="/images/logos/logo-largo-con-fondo.webp" alt="DC Smart" class="h-[80px] md:h-[120px] w-auto" />
-						</div>
-					
-						<!-- <div class="flex gap-4">
-							<a href="https://www.instagram.com/dcmanagement.ar/" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-									<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-								</svg>
-							</a>
-							<a href="https://www.linkedin.com/company/dcmanagement-ar/" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-									<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-								</svg>
-							</a>
-						</div> -->
-					</div>
-
-					<div class="text-center sm:text-left">
-						<h4 class="text-white font-semibold mb-4 md:mb-6">Navegación</h4>
-						<ul class="space-y-2 md:space-y-3">
-							<li><a href="#inicio" class="text-white/60 hover:text-white transition-colors">Inicio</a></li>
-							<li><a href="#propuesta" class="text-white/60 hover:text-white transition-colors">DC Smart</a></li>
-							<li><a href="#servicios" class="text-white/60 hover:text-white transition-colors">Servicios</a></li>
-							<li><a href="#contacto" class="text-white/60 hover:text-white transition-colors">Contacto</a></li>
-						</ul>
-					</div>
-
-					<div class="text-center sm:text-left">
-						<h4 class="text-white font-semibold mb-4 md:mb-6">Contacto</h4>
-						<ul class="space-y-2 md:space-y-3">
-							<li class="flex items-center justify-center sm:justify-start gap-3 text-white/60">
-								<svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-									<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-								</svg>
-								<a href={mapsHref} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors text-sm">{footer.address}</a>
-							</li>
-							<li class="flex items-center justify-center sm:justify-start gap-3 text-white/60">
-								<svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-									<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-								</svg>
-								<a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors text-sm">{footer.phone}</a>
-							</li>
-							<li class="flex items-center justify-center sm:justify-start gap-3 text-white/60">
-								<svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
-									<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-								</svg>
-								<button id="copy-email-btn" data-email={footer.email} class="hover:text-white transition-colors cursor-pointer text-sm">{footer.email}</button>
-							</li>
-						</ul>
-					</div>
-				</div>
-				<div class="border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 text-center">
-					<p class="text-white/40 text-xs md:text-sm">© 2024 DC Management. Todos los derechos reservados.</p>
-					<p class="text-white/40 text-xs md:text-sm">Diseñado y desarrollado por Agustín Lozano</p>
-				</div>
-			</div>
-		</footer>
-
-		<style>
-			/* Desktop marquee logos */
-			@keyframes marquee {
-				0% {
-					transform: translateX(0);
-				}
-				100% {
-					transform: translateX(-50%);
-				}
-			}
-			
-			@keyframes marquee-reverse {
-				0% {
-					transform: translateX(-50%);
-				}
-				100% {
-					transform: translateX(0);
-				}
-			}
-			
-			.marquee-logos {
-				animation: marquee 30s linear infinite;
-				width: max-content;
-			}
-			
-			.marquee-logos img {
-				flex-shrink: 0;
-			}
-			
-			.marquee-logos-reverse {
-				animation: marquee-reverse 30s linear infinite;
-				width: max-content;
-			}
-			
-			.marquee-logos-reverse img {
-				flex-shrink: 0;
-			}
-			
-			.counter {
-				transition: all 0.3s ease-out;
-			}
-
-			/* Mobile logos carousel */
-			@keyframes scroll-logos {
-				0% {
-					transform: translateX(0);
-				}
-				100% {
-					transform: translateX(-50%);
-				}
-			}
-			
-			.logos-carousel {
-				animation: scroll-logos 20s linear infinite;
-				width: max-content;
-			}
-			
-			.logos-carousel img {
-				flex-shrink: 0;
-			}
-
-			.scrollbar-hide {
-				-ms-overflow-style: none;
-				scrollbar-width: none;
-			}
-			
-			.scrollbar-hide::-webkit-scrollbar {
-				display: none;
-			}
-
-			.service-card {
-				width: 280px;
-				min-width: 280px;
-				flex-shrink: 0;
-			}
-			
-			@media (min-width: 768px) {
-				.service-card {
-					width: calc((100% - 48px) / 3);
-					min-width: 280px;
-				}
-			}
-
-			@keyframes fade-in {
-				from {
-					opacity: 0;
-					transform: translateY(20px);
-				}
-				to {
-					opacity: 1;
-					transform: translateY(0);
-				}
-			}
-
-			@keyframes float {
-				0%, 100% {
-					transform: translateY(0px);
-				}
-				50% {
-					transform: translateY(-10px);
-				}
-			}
-
-			.animate-fade-in {
-				animation: fade-in 0.8s ease-out forwards;
-				opacity: 0;
-			}
-
-			.animate-float {
-				animation: float 3s ease-in-out infinite;
-			}
-
-			/* Alianzas e Integraciones hover effects */
-			.alliance-logo, .integration-logo {
-				position: relative;
-				transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-			}
-
-			.alliance-logo:hover, .integration-logo:hover {
-				transform: scale(1.25);
-				background: rgba(255, 255, 255, 0.95);
-				border-radius: 0px;
-			}
-
-			.alliance-logo:hover img, .integration-logo:hover img {
-				filter: grayscale(0) brightness(1.1) contrast(1.1);
-				transform: scale(1.5);
-			}
-
-			.alliance-logo:hover span, .integration-logo:hover span {
-				display: none;
-			}
-
-			/* Scroll animations */
-			.scroll-animate {
-				opacity: 0;
-				transform: translateY(30px);
-				transition: all 0.6s ease-out;
-			}
-
-			.scroll-animate.visible {
-				opacity: 1;
-				transform: translateY(0);
-			}
-
-			.scroll-animate-scale {
-				opacity: 0;
-				transform: scale(0.9);
-				transition: all 0.6s ease-out;
-			}
-
-			.scroll-animate-scale.visible {
-				opacity: 1;
-				transform: scale(1);
-			}
-
-			.scroll-animate-left {
-				opacity: 0;
-				transform: translateX(-30px);
-				transition: all 0.6s ease-out;
-			}
-
-			.scroll-animate-left.visible {
-				opacity: 1;
-				transform: translateX(0);
-			}
-
-			.scroll-animate-right {
-				opacity: 0;
-				transform: translateX(30px);
-				transition: all 0.6s ease-out;
-			}
-
-			.scroll-animate-right.visible {
-				opacity: 1;
-				transform: translateX(0);
-			}
-
-			/* Section animations */
-			section {
-				opacity: 0;
-				transform: translateY(20px);
-				transition: opacity 0.8s ease, transform 0.8s ease;
-			}
-
-			section.animate-in {
-				opacity: 1;
-				transform: translateY(0);
-			}
-		</style>
-		
-		<script>
-			// Mobile menu toggle
-			const homeMobileMenuBtn = document.getElementById('home-mobile-menu-btn');
-			const homeMobileMenu = document.getElementById('home-mobile-menu');
-			const homeMenuIcon = document.getElementById('home-menu-icon');
-			
-			if (homeMobileMenuBtn && homeMobileMenu && homeMenuIcon) {
-				homeMobileMenuBtn.addEventListener('click', () => {
-					const isOpen = !homeMobileMenu.classList.contains('hidden');
-					
-					if (isOpen) {
-						homeMobileMenu.classList.add('hidden');
-						homeMenuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-					} else {
-						homeMobileMenu.classList.remove('hidden');
-						homeMenuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-					}
-				});
-			}
-
-			// Smooth scroll for anchor links
-			document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-				anchor.addEventListener('click', (e) => {
-					e.preventDefault();
-					const href = anchor.getAttribute('href');
-					if (!href) return;
-					const target = document.querySelector(href);
-					if (target) {
-						target.scrollIntoView({
-							behavior: 'smooth',
-							block: 'start'
-						});
-					}
-					// Close mobile menu after clicking a link
-					if (homeMobileMenu && !homeMobileMenu.classList.contains('hidden')) {
-						homeMobileMenu.classList.add('hidden');
-						if (homeMenuIcon) homeMenuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-					}
-				});
-			});
-
-			// Counter animation
-			function animateCounter(counter: HTMLElement) {
-				const target = parseInt(counter.dataset.target || '0');
-				const shouldFormat = counter.dataset.format === 'true';
-				const duration = 2000;
-				const startTime = performance.now();
-				
-				function easeOutQuart(t: number): number {
-					return 1 - Math.pow(1 - t, 4);
-				}
-				
-				function update(currentTime: number) {
-					const elapsed = currentTime - startTime;
-					const progress = Math.min(elapsed / duration, 1);
-					const easedProgress = easeOutQuart(progress);
-					const current = Math.floor(easedProgress * target);
-					
-					if (shouldFormat) {
-						counter.textContent = current.toLocaleString('es-AR');
-					} else {
-						counter.textContent = current.toString();
-					}
-					
-					if (progress < 1) {
-						requestAnimationFrame(update);
-					}
-				}
-				
-				requestAnimationFrame(update);
-			}
-
-			const statsObserver = new IntersectionObserver((entries) => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						const counters = entry.target.querySelectorAll('.counter');
-						counters.forEach(counter => animateCounter(counter as HTMLElement));
-						statsObserver.unobserve(entry.target);
-					}
-				});
-			}, { threshold: 0.5 });
-
-			const statsSection = document.getElementById('stats');
-			if (statsSection) statsObserver.observe(statsSection);
-
-			// Services carousel navigation
-			const carousel = document.getElementById('services-carousel');
-			const scrollLeftBtn = document.getElementById('scroll-left');
-			const scrollRightBtn = document.getElementById('scroll-right');
-
-			if (carousel && scrollLeftBtn && scrollRightBtn) {
-				const getCardWidth = () => {
-					const card = carousel.querySelector('.service-card') as HTMLElement;
-					return card ? card.offsetWidth + 24 : 300;
-				};
-
-				scrollLeftBtn.addEventListener('click', () => {
-					carousel.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
-				});
-
-				scrollRightBtn.addEventListener('click', () => {
-					carousel.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
-				});
-
-				carousel.addEventListener('scroll', () => {
-					const isAtStart = carousel.scrollLeft <= 0;
-					const isAtEnd = carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 10;
-					
-					scrollLeftBtn.style.opacity = isAtStart ? '0.5' : '1';
-					scrollLeftBtn.style.pointerEvents = isAtStart ? 'none' : 'auto';
-					scrollRightBtn.style.opacity = isAtEnd ? '0.5' : '1';
-					scrollRightBtn.style.pointerEvents = isAtEnd ? 'none' : 'auto';
-				});
-
-				scrollLeftBtn.style.opacity = '0.5';
-				scrollLeftBtn.style.pointerEvents = 'none';
-			}
-
-			// Splash screen
-			const splash = document.getElementById('splash');
-			window.addEventListener('load', () => {
-				setTimeout(() => {
-					if (splash) splash.classList.add('hidden');
-					
-					// Animate sections on scroll
-					const sections = document.querySelectorAll('section');
-					sections.forEach((section, index) => {
-						setTimeout(() => {
-							section.classList.add('animate-in');
-						}, index * 150);
-					});
-				}, 1500);
-			});
-
-			// Intersection observer for sections entering viewport
-			const sectionObserver = new IntersectionObserver((entries) => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('animate-in');
-					}
-				});
-			}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-			document.querySelectorAll('section').forEach(section => {
-				sectionObserver.observe(section);
-			});
-
-			// Scroll animations with stagger for elements
-			const scrollAnimObserver = new IntersectionObserver((entries) => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						const delay = parseInt(entry.target.getAttribute('data-delay') || '0');
-						setTimeout(() => {
-							entry.target.classList.add('visible');
-						}, delay);
-						scrollAnimObserver.unobserve(entry.target);
-					}
-				});
-			}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-			document.querySelectorAll('.scroll-animate, .scroll-animate-scale, .scroll-animate-left, .scroll-animate-right').forEach(el => {
-				scrollAnimObserver.observe(el);
-			});
-
-			// Copy email to clipboard
-			const copyEmailBtn = document.getElementById('copy-email-btn');
-			if (copyEmailBtn) {
-				copyEmailBtn.addEventListener('click', async () => {
-					const email = copyEmailBtn.getAttribute('data-email');
-					if (email) {
-						await navigator.clipboard.writeText(email);
-						
-						// Create toast notification
-						const toast = document.createElement('div');
-						toast.textContent = 'Mail copiado en el portapapeles';
-						toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;color:white;padding:12px 24px;border-radius:8px;font-size:14px;z-index:9999;opacity:0;transition:opacity 0.3s;';
-						document.body.appendChild(toast);
-						
-						setTimeout(() => toast.style.opacity = '1', 10);
-						setTimeout(() => {
-							toast.style.opacity = '0';
-							setTimeout(() => toast.remove(), 300);
-						}, 2000);
-					}
-				});
-			}
-		</script>
-	</body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Management — Tu rentabilidad, nuestra gestión</title>
+<meta name="description" content="Descubrí una nueva forma de gestionar tu información de manera simple, ágil y segura. Diseñamos un sistema para hacer tu experiencia más eficiente y ordenada.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style is:global>
+:root{--noche:#111820;--noche2:#1a2535;--dorado:#c9b086;--dorado2:#e1cba0;--teal:#087c85;--teal2:#4fb3bb;--texto:#f0ede8;--suave:rgba(240,237,232,.65);--papel:#f4f2ee}
+*{box-sizing:border-box}
+html{background:var(--noche)}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,sans-serif;color:var(--texto);background:var(--noche);overflow-x:hidden}
+body.trabado{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.cont{max-width:1280px;margin:0 auto;padding:0 32px}
+@media (max-width:700px){.cont{padding:0 18px}}
+.eti{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--teal2);margin:0 0 20px}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.015em}
+h2.grande{font-size:clamp(40px,5vw,72px);line-height:1.05}
+h2.grande em{font-style:normal;color:var(--dorado)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 30px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s,color .25s}
+.btn-oro{background:var(--dorado);color:var(--noche)}.btn-oro:hover{background:var(--dorado2);transform:translateY(-2px)}
+.btn-linea{background:transparent;border:1px solid rgba(201,176,134,.5);color:var(--dorado)}.btn-linea:hover{background:rgba(201,176,134,.1)}
+
+/* barra */
+.barra{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+.barra.llena{background:rgba(17,24,32,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,176,134,.12)}
+.barra .cont{display:flex;align-items:center;justify-content:space-between;height:96px;gap:24px;transition:height .3s}
+.barra.llena .cont{height:76px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo span{display:flex;flex-direction:column;line-height:1}
+.logo b{font-size:17px;font-weight:600;letter-spacing:.2em;color:#f4f2ee;white-space:nowrap}
+.logo small{margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.42em;color:var(--dorado)}
+.barra img{height:58px;width:auto;transition:height .3s}
+.barra.llena img{height:48px}
+@media (max-width:760px){.barra img{height:46px}.barra.llena img{height:40px}.logo{gap:10px}.logo b{font-size:13px;letter-spacing:.14em}.logo small{font-size:9px;letter-spacing:.36em}.barra .btn{padding:0 14px!important;font-size:11px}}
+.barra nav{display:flex;gap:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.barra nav a,.barra nav button{text-decoration:none;color:var(--dorado);opacity:.85;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
+.barra nav a:hover,.barra nav button:hover{opacity:1}
+@media (max-width:980px){.barra nav{display:none}}
+
+/* portada: más corta para que el recorrido sea ágil */
+.portada{height:180vh;position:relative}
+.portada .fijo{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.portada h1{font-size:clamp(46px,7.6vw,116px);line-height:1.02;letter-spacing:-.025em;font-weight:700;color:#f4f2ee}
+.portada h1 .oro{color:var(--dorado);font-weight:300}
+.portada .bajada{max-width:520px;font-size:18px;line-height:1.65;color:var(--suave);margin:32px 0 40px}
+.portada .acciones{display:flex;gap:16px;flex-wrap:wrap}
+.portada .segunda{position:absolute;left:32px;right:32px;max-width:1280px;margin:0 auto;opacity:0}
+.portada .segunda p{font-size:clamp(26px,3.4vw,46px);font-weight:300;line-height:1.3;max-width:980px}
+.portada .segunda b{font-weight:400;color:var(--dorado)}
+.bajar{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:12px}
+.bajar span{width:1px;height:44px;background:linear-gradient(var(--dorado),transparent);animation:gota 1.6s infinite}
+@keyframes gota{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section.bloque{padding:130px 0;position:relative}
+.velo{background:linear-gradient(180deg,rgba(17,24,32,0),rgba(17,24,32,.9) 12%,rgba(17,24,32,.9) 88%,rgba(17,24,32,0))}
+
+/* LOCALES: protagonistas */
+.cabLocales{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.contador{text-align:right}
+.contador b{display:block;font-size:clamp(64px,8vw,128px);font-weight:300;line-height:1;color:var(--dorado);font-variant-numeric:tabular-nums}
+.contador span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+.muro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:64px;perspective:1400px}
+.local{aspect-ratio:3/2;background:var(--papel);display:flex;align-items:center;justify-content:center;padding:9%;position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.local img{max-height:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.92;transition:filter .3s,opacity .3s,transform .35s}
+.local::after{content:"";position:absolute;inset:0;border:1px solid var(--dorado);opacity:0;transition:opacity .3s}
+.local:hover{box-shadow:0 30px 60px -20px rgba(79,179,187,.45);z-index:2}
+.local:hover img{filter:none;opacity:1;transform:scale(1.06)}
+.local:hover::after{opacity:1}
+@media (max-width:980px){.muro{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.muro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* INTEGRACIONES: bloque propio */
+.integ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.integ h2.grande{font-size:clamp(36px,3.8vw,56px)}
+.integ p.txt{color:var(--suave);line-height:1.7;font-size:17px;margin:24px 0 0;max-width:440px}
+.redes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.integra{aspect-ratio:1;background:rgba(244,242,238,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;position:relative;overflow:hidden;transition:transform .3s}
+.integra img{max-height:44%;max-width:80%;width:auto;object-fit:contain}
+.integra small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#4b5563}
+.integra::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--dorado));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.integra:hover{transform:translateY(-6px)}
+.integra:hover::before{transform:scaleX(1)}
+.aliados{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.aliado{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(201,176,134,.3);font-size:14px;text-decoration:none;color:var(--dorado);transition:background .25s}
+.aliado:hover{background:rgba(201,176,134,.1)}
+@media (max-width:980px){.integ{grid-template-columns:minmax(0,1fr)}.redes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* números */
+.manifiesto p.m{font-size:clamp(28px,3.4vw,50px);font-weight:300;line-height:1.25;max-width:1100px;margin:0}
+.manifiesto .w{opacity:.14}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:80px}
+.num{border-top:1px solid rgba(201,176,134,.3);padding-top:26px}
+.num b{display:block;font-size:clamp(44px,5.4vw,80px);font-weight:300;color:var(--dorado);font-variant-numeric:tabular-nums}
+.num span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+@media (max-width:760px){.numeros{grid-template-columns:minmax(0,1fr)}}
+
+/* servicios horizontal (más rápido) */
+.servicios{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.servicios .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.pista{display:flex;gap:24px;padding-left:max(32px,calc((100vw - 1280px)/2 + 32px));width:max-content}
+.serv{width:360px;min-height:320px;padding:38px;border:1px solid rgba(79,179,187,.25);background:linear-gradient(160deg,rgba(8,124,133,.14),rgba(17,24,32,.5));display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .3s}
+.serv:hover{border-color:var(--dorado);transform:translateY(-6px)}
+.serv i{font-style:normal;font-size:13px;letter-spacing:.3em;color:var(--teal2)}
+.serv h3{font-size:28px;font-weight:300;color:#f4f2ee;margin:22px 0 14px}
+.serv p{margin:0;line-height:1.65;color:var(--suave)}
+
+/* equipo: una franja que invita a entrar */
+.franja{width:100%;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;padding:48px;border:1px solid rgba(201,176,134,.25);background:linear-gradient(120deg,rgba(201,176,134,.08),rgba(8,124,133,.08));transition:border-color .3s}
+.franja:hover{border-color:var(--dorado)}
+.caras{display:flex;align-items:center}
+.caras img,.caras .mas{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--noche);margin-left:-16px;transition:transform .3s}
+.caras img:first-child{margin-left:0}
+.franja:hover .caras img{transform:translateX(calc(var(--i) * 6px))}
+.caras .mas{display:flex;align-items:center;justify-content:center;background:var(--dorado);color:var(--noche);font-weight:600;font-size:15px}
+.franja h3{font-size:clamp(26px,3vw,40px);color:#f4f2ee}
+@media (max-width:560px){.franja{padding:28px 22px}.caras img,.caras .mas{width:48px;height:48px;margin-left:-14px}}
+.franja p{margin:8px 0 0;color:var(--suave)}
+
+/* vista del equipo (se abre aparte) */
+dialog.equipo{overscroll-behavior:contain;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(1200px 700px at 50% 0%,#22303e,#111820 65%);color:var(--texto);overflow:auto}
+dialog.equipo::backdrop{background:rgba(5,9,16,.7)}
+dialog.equipo[open]{animation:abrir .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes abrir{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.eqCab{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 32px;background:rgba(17,24,32,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,176,134,.12)}
+.cerrar{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,176,134,.4);background:transparent;color:var(--dorado);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cerrar:hover{background:rgba(201,176,134,.12)}
+.grupoTit{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal2);margin:0 0 22px}
+.lideres{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.lider{text-align:center;width:160px}
+.lider .foto{width:140px;height:140px;margin:0 auto 14px;border-radius:50%;overflow:hidden;border:1px solid var(--dorado);box-shadow:0 0 0 8px rgba(201,176,134,.08)}
+.lider img{width:100%;height:100%;object-fit:cover}
+.lider b{display:block;font-weight:400;color:#f4f2ee}
+.lider span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado)}
+.area{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:40px 0;border-top:1px solid rgba(201,176,134,.14);}
+.area .nombre{position:sticky;top:120px;align-self:start}
+.area .nombre h3{font-size:30px;font-weight:300;color:#f4f2ee;line-height:1.1}
+.area .nombre span{display:block;margin-top:10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal2)}
+.gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;perspective:1200px}
+.cel{margin:0;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cel .foto{aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(201,176,134,.3);background:var(--noche2)}
+.cel img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cel:hover .foto{border-color:var(--dorado)}
+.cel:hover img{transform:scale(1.08)}
+.cel b{display:block;margin-top:12px;font-weight:400;font-size:15px;color:#f4f2ee}
+.cel span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2)}
+.ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:300;color:var(--dorado)}
+.cel.oculta{opacity:0}
+.cel{transform-origin:left center}
+@media (max-width:760px){.area{grid-template-columns:minmax(0,1fr);gap:16px}.area .nombre{position:static}}
+
+/* contacto con mapa */
+.contacto{padding:150px 0 120px}
+.contGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.contacto h2{font-size:clamp(40px,4.4vw,68px);line-height:1.02}
+.contacto h2 em{font-style:normal;color:var(--dorado)}
+.datos{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px}
+.datos li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid rgba(201,176,134,.14)}
+.datos span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal2)}
+.datos a{text-decoration:none;font-size:17px;color:#f4f2ee;transition:color .2s}
+.datos a:hover{color:var(--dorado)}
+.contacto .acciones{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.mapa{position:relative;aspect-ratio:4/3.4;border:1px solid rgba(201,176,134,.3);overflow:hidden;background:var(--noche2)}
+.mapa::before{content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;box-shadow:inset 0 0 80px rgba(17,24,32,.55)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.92) brightness(.95)}
+.mapa .ver{position:absolute;z-index:3;left:18px;bottom:18px;min-height:44px}
+@media (max-width:900px){.contGrid{grid-template-columns:minmax(0,1fr);gap:40px}.datos li{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* footer */
+.pie{position:relative;z-index:1;background:#0d1319;border-top:1px solid rgba(201,176,134,.18);padding:80px 0 0;color:var(--suave);font-size:15px}
+.pieGrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:56px}
+.pieMarca img{height:130px;width:auto}
+.pieMarca p{margin:24px 0 0;max-width:420px;line-height:1.7}
+.pie h4{margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado)}
+.pie ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.pie li a,.pie li button{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:var(--suave);background:none;border:0;padding:0;font:inherit;cursor:pointer;transition:color .2s}
+.pie li a:hover,.pie li button:hover{color:#f4f2ee}
+.pieBase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px;padding:26px 0 32px;border-top:1px solid rgba(201,176,134,.12);font-size:13px;color:rgba(240,237,232,.45)}
+@media (max-width:900px){.pieGrid{grid-template-columns:minmax(0,1fr);gap:40px}.pieMarca img{height:84px}}
+
+.copiarMail{cursor:pointer}
+button.copiarMail:not(.btn){font:inherit;background:none;border:0;padding:0;text-align:left;color:#f4f2ee;font-size:17px;transition:color .2s}
+button.copiarMail:not(.btn):hover{color:var(--dorado)}
+.pie button.copiarMail:not(.btn){font-size:inherit;color:var(--suave)}
+.pie button.copiarMail:not(.btn):hover{color:#f4f2ee}
+.aviso{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,16px);display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--noche2);border:1px solid var(--dorado);color:#f4f2ee;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+.aviso svg{color:var(--dorado);flex:none}
+/* menú en celular */
+.menuBtn{display:none;width:48px;height:48px;align-items:center;justify-content:center;border:1px solid rgba(201,176,134,.45);background:transparent;color:var(--dorado);cursor:pointer}
+.menuBtn svg{width:22px;height:22px}
+.menuBtn .x{display:none}
+.barra.abierta .menuBtn .x{display:block}
+.barra.abierta .menuBtn .rayas{display:none}
+@media (max-width:980px){
+  .menuBtn{display:inline-flex}
+  .barra .acciones{display:flex;align-items:center;gap:10px}
+  .barra.abierta{background:var(--noche)}
+  .barra.abierta nav{display:flex;position:fixed;left:0;right:0;top:var(--alto,96px);bottom:0;flex-direction:column;gap:0;padding:24px 18px 40px;background:var(--noche);overflow:auto;font-size:15px}
+  .barra.abierta nav a,.barra.abierta nav button{display:flex;align-items:center;min-height:60px;border-bottom:1px solid rgba(201,176,134,.14);text-align:left;width:100%}
+}
+@media (max-width:560px){.barra .acciones .btn{display:none}}
+.aparece{opacity:0;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none}.manifiesto .w{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="barra" id="barra">
+  <div class="cont">
+    <a class="logo" href="#inicio" aria-label="DC Management Estudio, inicio"><img src="/landing/isotipo-dc.png" alt=""><span><b>DC MANAGEMENT</b><small>ESTUDIO</small></span></a>
+    <nav aria-label="Principal" id="menuNav">
+      <a href="#locales">Locales</a><a href="#integraciones">Integraciones</a><a href="#servicios">Servicios</a><a href="/dc-smart">DC Smart</a><button type="button" class="abrirEquipo">Equipo</button><a href="#contacto">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <a class="btn btn-oro" href="#contacto" style="min-height:44px;padding:0 22px">Hablemos</a>
+      <button type="button" class="menuBtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><svg class="rayas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="fijo">
+      <div class="cont" style="width:100%">
+        <div class="primera">
+          <p class="eti">DC Management · Estudio</p>
+          <h1><span class="l1">Tu rentabilidad,</span><br><span class="oro l2">nuestra gestión.</span></h1>
+          <p class="bajada" id="bajada"></p>
+          <div class="acciones">
+            <a class="btn btn-oro" id="wa1" target="_blank" rel="noopener">Contactanos</a>
+            <a class="btn btn-linea" href="#locales">Con quién trabajamos</a>
+          </div>
+        </div>
+      </div>
+      <div class="segunda"><p id="quienes"></p></div>
+      <div class="bajar">Deslizá<span></span></div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="locales">
+    <div class="cont">
+      <div class="cabLocales">
+        <div>
+          <p class="eti">Locales que trabajan con nosotros</p>
+          <h2 class="grande">Negocios que<br><em>confían en nuestra gestión.</em></h2>
+        </div>
+        <div class="contador"><b id="cuentaLocales">+0</b><span>Unidades de negocio</span></div>
+      </div>
+      <div class="muro" id="muro"></div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="integraciones">
+    <div class="cont integ">
+      <div>
+        <p class="eti">Integraciones</p>
+        <h2 class="grande">Conectados con<br><em>las herramientas que ya usás.</em></h2>
+        <p class="txt">Tomamos los datos de tus sistemas de venta, facturación y e-commerce para que la información llegue sola y ordenada.</p>
+        <p class="eti" style="margin:44px 0 0">Alianzas estratégicas</p>
+        <div class="aliados" id="aliados"></div>
+      </div>
+      <div class="redes" id="redes"></div>
+    </div>
+  </section>
+
+  <section class="bloque velo manifiesto" id="negocios">
+    <div class="cont">
+      <p class="eti">Negocios</p>
+      <p class="m" id="manifiesto"></p>
+      <div class="numeros" id="numeros"></div>
+    </div>
+  </section>
+
+  <section class="servicios velo" id="servicios">
+    <div class="cont cab">
+      <div><p class="eti">Servicios</p><h2 class="grande">Soluciones integrales<br><em>para tu negocio.</em></h2></div>
+    </div>
+    <div class="pista" id="pista"></div>
+  </section>
+
+
+  <section class="bloque velo" id="equipo" style="padding-top:40px">
+    <div class="cont">
+      <button type="button" class="franja abrirEquipo">
+        <span style="display:block">
+          <span class="eti" style="display:block;margin-bottom:12px">Nosotros</span>
+          <span style="display:block;font-size:clamp(26px,3vw,40px);font-weight:300;color:#f4f2ee">Las personas detrás de cada número</span>
+          <span style="display:block;margin-top:8px;color:var(--suave)" id="resumenEquipo"></span>
+        </span>
+        <span style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+          <span class="caras" id="caras"></span>
+          <span class="btn btn-oro">Conocé al equipo</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="contacto velo" id="contacto">
+    <div class="cont contGrid">
+      <div>
+        <p class="eti">Contacto</p>
+        <h2>¿Ordenamos<br><em>tu empresa?</em></h2>
+        <ul class="datos">
+          <li><span>Dirección</span><a href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Av. Luis María Campos 1161, Buenos Aires</a></li>
+          <li><span>Teléfono</span><a href="tel:+5491140863066">+54 9 11 4086-3066</a></li>
+          <li><span>Mail</span><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn-oro" id="wa2" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <button type="button" class="btn btn-linea copiarMail" data-mail="info@dcmanagement.com.ar">Copiar mail</button>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3285.5246015366292!2d-58.43991509999999!3d-34.5655903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5ddea7f088b%3A0x4c3b30348c9a1315!2sDC%20Management!5e0!3m2!1ses!2sar!4v1767678943775!5m2!1ses!2sar" title="Mapa: DC Management en Av. Luis María Campos 1161" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="btn btn-oro ver" href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <div class="pieGrid">
+      <div class="pieMarca"><img src="/landing/logo-dc-management.png" alt="DC Management Estudio"><p>Con más de dos décadas de trayectoria, ofrecemos soluciones integrales que optimizan la eficiencia y el rendimiento de las empresas.</p></div>
+      <div><h4>Navegación</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#locales">Locales</a></li><li><a href="#integraciones">Integraciones</a></li><li><a href="#servicios">Servicios</a></li><li><button type="button" class="abrirEquipo">Equipo</button></li><li><a href="/dc-smart">DC Smart</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul>
+        <li><a href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Av. Luis María Campos 1161</a></li>
+        <li><a href="tel:+5491140863066">+54 9 11 4086-3066</a></li>
+        <li><a href="https://wa.me/5491140863066" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
+      </ul></div>
+    </div>
+    <div class="pieBase"><span>© <span class="anio">2026</span> DC Management. Todos los derechos reservados.</span><span>Diseñado y desarrollado por Agustín Lozano</span></div>
+  </div>
+</footer>
+
+<dialog class="equipo" id="vistaEquipo" aria-labelledby="tituloEquipo" data-lenis-prevent>
+  <div class="eqCab">
+    <h2 id="tituloEquipo" style="font-size:24px;font-weight:300;color:#f4f2ee">Nuestro equipo</h2>
+    <div style="display:flex;gap:16px;align-items:center">
+      <button type="button" class="cerrar" id="cerrarEquipo" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+  <div class="cont" style="padding-top:48px;padding-bottom:80px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:40px 96px;margin-bottom:40px">
+      <div><p class="grupoTit" style="text-align:center">Dirección</p><div class="lideres" id="direccion"></div></div>
+      <div><p class="grupoTit" style="text-align:center">DC Legales</p><div class="lideres" id="legales"></div></div>
+    </div>
+    <div id="areas"></div>
+  </div>
+</dialog>
+
+<script is:inline src="/landing/datos.js"></script>
+<script is:inline>
+// ---------- Contenido ----------
+(function(){
+  var D=DC,U=DCu,$=function(i){return document.getElementById(i)};
+  $('bajada').textContent=D.bajada;
+  $('quienes').innerHTML='Con <b>más de dos décadas</b> de trayectoria, ofrecemos soluciones integrales que optimizan la eficiencia y el rendimiento de las empresas.';
+  $('wa1').href=$('wa2').href=D.contacto.whatsapp;
+  document.querySelectorAll('.anio').forEach(function(a){a.textContent=new Date().getFullYear()});
+  $('cuentaLocales').dataset.v=D.numeros[0].valor;
+  $('muro').innerHTML=D.clientes.map(function(f){return '<div class="local"><img src="'+f+'" alt="" loading="lazy"></div>'}).join('');
+  $('redes').innerHTML=D.integraciones.map(function(x){return '<div class="integra"><img src="'+x.f+'" alt="" loading="lazy"><small>'+x.n+'</small></div>'}).join('');
+  $('aliados').innerHTML=D.alianzas.map(function(x){return x.href?'<a class="aliado" href="'+x.href+'" target="_blank" rel="noopener">'+x.n+'</a>':'<span class="aliado">'+x.n+'</span>'}).join('');
+  $('manifiesto').innerHTML=(D.negocios.titulo+' '+D.negocios.texto).split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  var total=D.equipo.length+D.direccion.length+D.legales.length;
+  $('numeros').innerHTML=D.numeros.slice(1).concat([{valor:total,texto:'Personas en el equipo'}]).map(function(n){return '<div class="num"><b data-v="'+n.valor+'">+0</b><span>'+n.texto+'</span></div>'}).join('');
+  $('pista').innerHTML=D.servicios.map(function(s,i){return '<article class="serv"><i>'+String(i+1).padStart(2,'0')+'</i><div><h3>'+s.t+'</h3><p>'+s.d+'</p></div></article>'}).join('');
+  // franja del equipo
+  var conFoto=D.equipo.filter(function(p){return p.f&&p.f.indexOf('/equipo/')>=0});
+  $('caras').innerHTML=conFoto.slice(0,7).map(function(p,i){return '<img src="'+p.f+'" alt="" style="--i:'+i+'">'}).join('')+'<span class="mas">+'+(total-7)+'</span>';
+  $('resumenEquipo').textContent=total+' personas entre dirección, legales, auditoría, reportería, costos, tesorería y RRHH.';
+  // vista del equipo
+  var lider=function(p){return '<div class="lider"><div class="foto"><img src="'+p.f+'" alt="'+p.n+'" loading="lazy"></div><b>'+p.n+'</b><span>'+p.r+'</span></div>'};
+  $('direccion').innerHTML=D.direccion.map(lider).join('');$('legales').innerHTML=D.legales.map(lider).join('');
+  var foto=function(p){return p.f?'<img src="'+p.f+'" alt="'+p.n+'" loading="lazy">':'<div class="ini">'+U.iniciales(p.n)+'</div>'};
+  // Agrupa por área según el puesto
+  var AREAS=[['auditoria','Auditoría',/audit/i],['datos','Datos y reportería',/report|datos/i],['costos','Costos',/cost/i],['tesoreria','Tesorería',/teso/i],['rrhh','RRHH',/rrhh|humanos/i],['gestion','Gestión y tecnología',/./]];
+  var grupos=AREAS.map(function(a){return {id:a[0],t:a[1],re:a[2],gente:[]}});
+  D.equipo.forEach(function(p){for(var k=0;k<grupos.length;k++){if(grupos[k].re.test(p.r)){grupos[k].gente.push(p);break}}});
+  grupos=grupos.filter(function(g){return g.gente.length});
+  $('areas').innerHTML=grupos.map(function(g){return '<section class="area" id="area-'+g.id+'"><div class="nombre"><h3>'+g.t+'</h3><span>'+g.gente.length+(g.gente.length===1?' persona':' personas')+'</span></div><div class="gente">'+g.gente.map(function(p){return '<figure class="cel oculta"><div class="foto">'+foto(p)+'</div><b>'+p.n+'</b><span>'+p.r+'</span></figure>'}).join('')+'</div></section>'}).join('');
+  document.querySelectorAll('.num,.integra,.aliado,.franja').forEach(function(e){e.classList.add('aparece')});
+})();
+</script>
+
+<script is:inline>
+// el mail se copia al portapapeles
+(function(){
+  var aviso=document.createElement('div');aviso.className='aviso';aviso.setAttribute('role','status');
+  aviso.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span>';
+  document.body.appendChild(aviso);
+  var t=null;
+  function avisar(txt){aviso.querySelector('span').textContent=txt;aviso.classList.add('ver');clearTimeout(t);t=setTimeout(function(){aviso.classList.remove('ver')},2200)}
+  function copiar(txt){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);
+    return new Promise(function(ok,mal){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():mal()}catch(e){mal(e)}a.remove()});
+  }
+  document.querySelectorAll('.copiarMail').forEach(function(b){b.addEventListener('click',function(){
+    copiar(b.dataset.mail).then(function(){avisar('Mail copiado: '+b.dataset.mail)},function(){avisar('No se pudo copiar. El mail es '+b.dataset.mail)});
+  })});
+})();
+</script>
+<script is:inline>
+// menú en celular
+(function(){
+  var barra=document.getElementById('barra'),btn=document.getElementById('menuBtn');
+  function poner(abrir){barra.classList.toggle('abierta',abrir);btn.setAttribute('aria-expanded',abrir);btn.setAttribute('aria-label',abrir?'Cerrar menú':'Abrir menú');barra.style.setProperty('--alto',barra.querySelector('.cont').offsetHeight+'px');document.documentElement.style.overflow=abrir?'hidden':''}
+  btn.addEventListener('click',function(){poner(!barra.classList.contains('abierta'))});
+  barra.querySelectorAll('nav a,nav button').forEach(function(a){a.addEventListener('click',function(){poner(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&barra.classList.contains('abierta'))poner(false)});
+})();
+</script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline>
+// ---------- Movimiento ----------
+(function(){
+  gsap.registerPlugin(ScrollTrigger);
+  var quieto=DCu.sinMovimiento,lenis=null;
+  if(!quieto){
+    lenis=new Lenis({lerp:.14,wheelMultiplier:1.15});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();lenis.scrollTo(d,{duration:1})}})});
+  }
+  ScrollTrigger.create({start:60,onUpdate:function(s){document.getElementById('barra').classList.toggle('llena',s.scroll()>60)}});
+
+  // portada
+  gsap.from('.portada .l1,.portada .l2,.portada .bajada,.portada .acciones,.portada .eti',{y:50,opacity:0,duration:1,stagger:.08,ease:'expo.out',delay:.1});
+  var tl=gsap.timeline({scrollTrigger:{trigger:'.portada',start:'top top',end:'bottom bottom',scrub:.5}});
+  tl.to('.primera',{opacity:0,y:-70,duration:1}).to('.bajar',{opacity:0,duration:.3},0)
+    .fromTo('.segunda',{opacity:0,y:60},{opacity:1,y:0,duration:1},'+=.1').to('.segunda',{opacity:0,y:-50,duration:.8},'+=.5');
+  window.__progresoPortada=0;
+  ScrollTrigger.create({trigger:'.portada',start:'top top',end:'bottom bottom',onUpdate:function(s){window.__progresoPortada=s.progress}});
+
+  // contadores
+  document.querySelectorAll('.num b,#cuentaLocales').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.v,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:function(){b.textContent='+'+DCu.miles(o.v)}})});
+  // locales: entran en cascada
+  if(!quieto){
+    gsap.set('.local',{opacity:0,y:40,rotateX:-25});
+    ScrollTrigger.create({trigger:'#muro',start:'top 88%',once:true,onEnter:function(){gsap.to('.local',{opacity:1,y:0,rotateX:0,duration:.8,ease:'expo.out',stagger:{amount:.6},clearProps:'transform'})}});
+  }
+  ScrollTrigger.batch('.aparece',{start:'top 92%',onEnter:function(els){gsap.to(els,{opacity:1,y:0,duration:.8,stagger:.05,ease:'expo.out'})}});
+  gsap.to('.manifiesto .w',{opacity:1,stagger:.03,ease:'none',scrollTrigger:{trigger:'#manifiesto',start:'top 85%',end:'bottom 55%',scrub:true}});
+
+  // servicios en horizontal: recorrido más corto
+  var pista=document.getElementById('pista');
+  gsap.to(pista,{x:function(){return -(pista.scrollWidth-window.innerWidth+64)},ease:'none',scrollTrigger:{trigger:'#servicios',start:'top top',end:function(){return '+='+Math.round(pista.scrollWidth*.55)},pin:true,scrub:.4,invalidateOnRefresh:true}});
+
+  // inclinación con el mouse (locales)
+  document.querySelectorAll('.local').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='translateZ(40px) rotateY('+(x*18)+'deg) rotateX('+(-y*14)+'deg)'});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+
+  // ----- vista del equipo -----
+  var dlg=document.getElementById('vistaEquipo');
+  document.querySelectorAll('.abrirEquipo').forEach(function(b){b.addEventListener('click',function(){dlg.showModal();document.body.classList.add('trabado');if(lenis)lenis.stop();dlg.scrollTop=0})});
+  var cerrar=function(){if(dlg.open)dlg.close()};
+  document.getElementById('cerrarEquipo').addEventListener('click',cerrar);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)cerrar()});
+  dlg.addEventListener('close',function(){document.body.classList.remove('trabado');if(lenis)lenis.start()});
+  // las tarjetas entran girando cuando su área aparece
+  var obs=new IntersectionObserver(function(es){es.forEach(function(en){
+    var g=en.target;
+    if(en.isIntersecting){
+      var cel=g.querySelectorAll('.cel.oculta');
+      if(cel.length){if(quieto){cel.forEach(function(c){c.classList.remove('oculta')})}else{cel.forEach(function(c){c.classList.remove('oculta')});gsap.fromTo(cel,{opacity:0,rotateY:-75,x:-20},{opacity:1,rotateY:0,x:0,duration:.85,stagger:.07,ease:'expo.out',clearProps:'transform,opacity'})}}
+    }
+  })},{root:dlg,rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.area').forEach(function(a){obs.observe(a)});
+  // inclinación de cada persona hacia el mouse
+  document.querySelectorAll('.cel').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='translateZ(24px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)'});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+})();
+</script>
+
+<script is:inline type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script is:inline type="module">
+// ---------- Escena 3D: los rombos del logo ----------
+import * as THREE from 'three';
+const canvas=document.getElementById('gl');
+const render=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+render.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const escena=new THREE.Scene();
+escena.fog=new THREE.FogExp2(0x111820,.045);
+const cam=new THREE.PerspectiveCamera(42,1,.1,100);
+cam.position.set(0,0,14);
+escena.add(new THREE.AmbientLight(0x6f8aa8,.6));
+const l1=new THREE.PointLight(0x4fb3bb,60,40);l1.position.set(6,4,8);escena.add(l1);
+const l2=new THREE.PointLight(0xc9b086,50,40);l2.position.set(-6,-3,6);escena.add(l2);
+// Cada rombo es un toro de 4 lados: el mismo dibujo del logo, en 3D.
+const grupo=new THREE.Group();escena.add(grupo);
+const colores=[0x087c85,0x4fb3bb,0x8ad3d8,0xc9b086];
+const rombos=[];
+for(let i=0;i<4;i++){
+  const r=new THREE.Mesh(new THREE.TorusGeometry(2.6,.11+(i===3?.03:0),20,4),new THREE.MeshStandardMaterial({color:colores[i],metalness:.85,roughness:.25,emissive:colores[i],emissiveIntensity:.45}));
+  r.position.set(0,-.55+i*.38,-i*.7);grupo.add(r);rombos.push(r);
+}
+// Rombos lejanos que la cámara atraviesa al bajar
+const tunel=new THREE.Group();escena.add(tunel);
+for(let i=0;i<14;i++){
+  const r=new THREE.Mesh(new THREE.TorusGeometry(3.6+i*.15,.02,8,4),new THREE.MeshBasicMaterial({color:i%3===0?0xc9b086:0x4fb3bb,transparent:true,opacity:.35}));
+  r.position.z=-4-i*3.2;r.rotation.z=i*.08;tunel.add(r);
+}
+// Polvo dorado
+const n=1200,pos=new Float32Array(n*3);
+for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*40;pos[i*3+1]=(Math.random()-.5)*24;pos[i*3+2]=-Math.random()*50+8}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const polvo=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc9b086,size:.045,transparent:true,opacity:.7}));
+escena.add(polvo);
+function tam(){const w=innerWidth,h=innerHeight;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(w>900){grupo.position.set(5.6,0,0);grupo.scale.setScalar(1)}else{grupo.position.set(2.4,3.6,-3);grupo.scale.setScalar(.62)}}
+addEventListener('resize',tam);tam();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reloj=new THREE.Clock(),dlg=document.getElementById('vistaEquipo');
+(function cuadro(){
+  requestAnimationFrame(cuadro);
+  if(dlg.open)return; // con el equipo abierto no se dibuja el fondo
+  const t=reloj.getElapsedTime(),p=window.__progresoPortada||0,y=scrollY/innerHeight;
+  if(!quieto){
+    rombos.forEach((r,i)=>{r.rotation.x=Math.sin(t*.5+i)*.25+my*.4;r.rotation.y=Math.sin(t*.45+i*.4)*.55+mx*.6});
+    grupo.rotation.y=p*Math.PI*1.2;
+    polvo.rotation.y=t*.012;polvo.position.y=y*.6;
+    tunel.rotation.z=t*.04;
+  }
+  cam.position.z=14-p*26;
+  cam.position.x+=(mx*1.2-cam.position.x)*.08;cam.position.y+=(-my*.8-cam.position.y)*.08;
+  cam.lookAt(0,0,cam.position.z-10);
+  canvas.style.opacity=String(Math.max(.25,1-Math.max(0,y-1.6)*.6));
+  render.render(escena,cam);
+})();
+</script>
+</body>
 </html>

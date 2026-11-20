@@ -12,7 +12,6 @@
         { "label": "Servicios", "href": "/servicios" },
         { "label": "DC Legales", "href": "/dc-legal" },
         { "label": "DC Smart", "href": "/dc-smart" },
-        { "label": "DC Interior", "href": "/dc-interior" },
         { "label": "Contacto", "href": "/contacto" }
       ],
       "languageToggle": {
@@ -242,13 +241,13 @@
           "name": "Nahuel Lencinas",
           "role": "Gestion de Costos",
           "bio": "",
-          "imageSrc": "/images/nahuel-lencina-genion costos.jpeg"
+          "imageSrc": "/images/equipo/nahuel-lencinas.webp"
         },
         {
           "name": "Estefania Guzman",
           "role": "Gestora de Oficina",
           "bio": "",
-          "imageSrc": "/images/stefefania guzman - gestora de oficina.jpeg"
+          "imageSrc": "/images/equipo/estefania-guzman.webp"
         },
         {
           "name": "Anaxi Melgarejo",
@@ -266,25 +265,25 @@
           "name": "Agustin Lozano",
           "role": "Desarrollador",
           "bio": "",
-          "imageSrc": "/images/agustin - desarrollador.jpeg"
+          "imageSrc": "/images/equipo/agustin-lozano.webp"
         },
         {
           "name": "Carolina Mora",
           "role": "Auditora",
           "bio": "",
-          "imageSrc": "/images/carolinamora.jpeg"
+          "imageSrc": "/images/equipo/carolina-mora.webp"
         },
         {
           "name": "Daniela Mora",
           "role": "Gestión de Clientes",
           "bio": "",
-          "imageSrc": "/images/daniela mora - gestion de clientes.jpeg"
+          "imageSrc": "/images/equipo/daniela-mora.webp"
         },
         {
           "name": "Gladys Gonzalez",
           "role": "Recursos Humanos",
           "bio": "",
-          "imageSrc": "/images/gladys gonzalez - recursos humanos.jpeg"
+          "imageSrc": "/images/equipo/gladys-gonzalez.webp"
         },
         {
         "name": "Guillermo Llanos",
@@ -296,25 +295,61 @@
           "name": "Noralba Meza",
           "role": "Tesoreria",
           "bio": "",
-          "imageSrc": "/images/noralba meza - tesoreria.jpeg"
+          "imageSrc": "/images/equipo/noralba-meza.webp"
         },
         {
           "name": "Debora Benitez",
           "role": "Auditora",
           "bio": "",
-          "imageSrc": "/images/deby.png"
+          "imageSrc": "/images/equipo/debora-benitez.webp"
         },
         {
           "name": "Gabriela Malachane",
           "role": "Analista de Datos",
           "bio": "",
-          "imageSrc": "/images/gabriela-malachane.jpeg"
+          "imageSrc": "/images/equipo/gabriela-malachane.webp"
         },
         {
           "name": "Ana Corra",
           "role": "RRHH",
           "bio": "",
-          "imageSrc": "/images/ana-2.jpeg"
+          "imageSrc": "/images/equipo/ana-corra.webp"
+        },
+        {
+          "name": "Gabriela Crippa",
+          "role": "Reportería",
+          "bio": "",
+          "imageSrc": "/images/equipo/gabriela-crippa.webp"
+        },
+        {
+          "name": "Genesis Quintero",
+          "role": "Reportería",
+          "bio": "",
+          "imageSrc": "/images/equipo/genesis-quintero.webp"
+        },
+        {
+          "name": "Guadalupe Escobar",
+          "role": "Reportería",
+          "bio": "",
+          "imageSrc": "/images/equipo/guadalupe-escobar.webp"
+        },
+        {
+          "name": "Julia Bardinella",
+          "role": "Costos",
+          "bio": "",
+          "imageSrc": "/images/equipo/julia-bardinella.webp"
+        },
+        {
+          "name": "Julio Benitez",
+          "role": "Auditoría",
+          "bio": "",
+          "imageSrc": "/images/equipo/julio-benitez.webp"
+        },
+        {
+          "name": "Jacqueline Benitez",
+          "role": "Auditoría",
+          "bio": "",
+          "imageSrc": "/images/equipo/jacqueline-benitez.webp"
         },
         {
           "name": "Andrea Panza",

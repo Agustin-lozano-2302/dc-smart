@@ -1,189 +1,444 @@
----
-import '../styles/global.css';
-import content from '../content/siteContent.json';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-
-const page = content.pages.dcSmart;
----
-
+<!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="description" content={page.hero.intro} />
-		<title>{page.meta.title} - DC Management</title>
-		<style>
-			.hero-glow {
-				position: absolute;
-				width: 400px;
-				height: 400px;
-				background: radial-gradient(circle, rgba(201, 176, 134, 0.15) 0%, transparent 70%);
-				border-radius: 50%;
-				filter: blur(60px);
-				animation: float-glow 6s ease-in-out infinite;
-			}
-			@keyframes float-glow {
-				0%, 100% { transform: translate(0, 0) scale(1); }
-				50% { transform: translate(20px, -20px) scale(1.1); }
-			}
-			.card-shine {
-				position: relative;
-				overflow: hidden;
-			}
-			.card-shine::before {
-				content: '';
-				position: absolute;
-				top: -50%;
-				left: -50%;
-				width: 200%;
-				height: 200%;
-				background: linear-gradient(
-					45deg,
-					transparent 40%,
-					rgba(201, 176, 134, 0.1) 50%,
-					transparent 60%
-				);
-				transform: translateX(-100%);
-				transition: transform 0.6s ease;
-			}
-			.card-shine:hover::before {
-				transform: translateX(100%);
-			}
-		</style>
-	</head>
-	<body>
-		<section class="relative overflow-hidden" style="background:#334355;">
-			<div class="hero-glow top-20 -left-20"></div>
-			<div class="hero-glow bottom-0 right-0" style="animation-delay: 3s;"></div>
-			<Nav currentPage="propuesta" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Smart — Soluciones tecnológicas | DC Management</title>
+<meta name="description" content="Impulsamos la transformación digital de empresas, combinando años de experiencia técnica y contable con una profunda comprensión de cada negocio.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style is:global>
+:root{--noche:#111820;--noche2:#1a2535;--dorado:#c9b086;--dorado2:#e1cba0;--teal:#087c85;--teal2:#4fb3bb;--texto:#f0ede8;--suave:rgba(240,237,232,.65);--papel:#f4f2ee}
+*{box-sizing:border-box}
+html{background:var(--noche)}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,sans-serif;color:var(--texto);background:var(--noche);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.cont{max-width:1280px;margin:0 auto;padding:0 32px}
+@media (max-width:700px){.cont{padding:0 18px}}
+.eti{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--teal2);margin:0 0 20px}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.015em}
+h2.grande{font-size:clamp(40px,5vw,72px);line-height:1.05}
+h2.grande em{font-style:normal;color:var(--dorado)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 30px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s,color .25s}
+.btn-oro{background:var(--dorado);color:var(--noche)}.btn-oro:hover{background:var(--dorado2);transform:translateY(-2px)}
+.btn-linea{background:transparent;border:1px solid rgba(201,176,134,.5);color:var(--dorado)}.btn-linea:hover{background:rgba(201,176,134,.1)}
 
-			<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 py-12 md:py-20 relative z-10">
-				<div class="grid lg:grid-cols-1 gap-8 md:gap-12 items-center">
-					<div class="flex justify-center animate-fade-in-down">
-						<img src="/images/logos/dc-new-large.svg" alt="DC Smart Logo" class="h-48 sm:h-64 md:h-80 lg:h-96 w-auto hover:scale-105 transition-transform duration-500" />
-					</div>
-					<div class="text-center animate-fade-in-up" style="opacity: 0; animation-delay: 0.3s; animation-fill-mode: forwards;">
-						<p class="text-white/80 text-base md:text-2xl max-w-3xl mx-auto leading-relaxed">{page.hero.intro}</p>
-					</div>
-				</div>
-			</div>
-		</section>
+/* barra */
+.barra{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+.barra.llena{background:rgba(17,24,32,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,176,134,.12)}
+.barra .cont{display:flex;align-items:center;justify-content:space-between;height:96px;gap:24px;transition:height .3s}
+.barra.llena .cont{height:76px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo span{display:flex;flex-direction:column;line-height:1}
+.logo b{font-size:19px;font-weight:300;letter-spacing:.16em;color:var(--dorado);white-space:nowrap}
+.logo b strong{font-weight:700}
+.logo small{margin-top:7px;font-size:9px;font-weight:500;letter-spacing:.3em;color:var(--suave);white-space:nowrap}
+.barra img{height:58px;width:auto;transition:height .3s}
+.barra.llena img{height:48px}
+.barra nav{display:flex;gap:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.barra nav a{text-decoration:none;color:var(--dorado);opacity:.85}
+.barra nav a:hover{opacity:1}
+.barra nav a.volver{color:var(--suave)}
+@media (max-width:1180px){.barra nav{display:none}}
+@media (max-width:760px){.barra img{height:46px}.barra.llena img{height:40px}.logo{gap:10px}.logo b{font-size:15px}.logo small{display:none}.barra .btn{padding:0 14px!important;font-size:11px}}
 
-		<main>
-			<!-- Dashboard Preview -->
-			<section class="py-12 md:py-24 relative overflow-hidden" style="background: linear-gradient(to bottom, #334355, #1a2535);">
-				<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMiI+PHBhdGggZD0iTTM2IDE2YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00em0wIDI0YzAtMi4yMSAxLjc5LTQgNC00czQgMS43OSA0IDQtMS43OSA0LTQgNC00LTEuNzktNC00ek0xMiAxNmMwLTIuMjEgMS43OS00IDQtNHM0IDEuNzkgNCA0LTEuNzkgNC00IDQtNC0xLjc5LTQtNHptMCAyNGMwLTIuMjEgMS43OS00IDQtNHM0IDEuNzkgNCA0LTEuNzkgNC00IDQtNC0xLjc5LTQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-50"></div>
-				<div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-16 relative z-10">
-					
-					<div class="text-center mb-12 md:mb-16 scroll-animate">
-						<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#c9b086] mb-4">Nuestra Propuesta</h2>
-						<p class="text-white/60 text-lg max-w-2xl mx-auto">Soluciones tecnológicas diseñadas para potenciar tu negocio</p>
-					</div>
+/* portada */
+.portada{height:170vh;position:relative}
+.portada .fijo{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.portada h1{font-size:clamp(46px,7.6vw,116px);line-height:1.02;letter-spacing:-.025em;font-weight:700;color:#f4f2ee}
+.portada h1 .oro{color:var(--dorado);font-weight:300}
+.portada .bajada{max-width:560px;font-size:18px;line-height:1.65;color:var(--suave);margin:32px 0 40px}
+.portada .acciones{display:flex;gap:16px;flex-wrap:wrap}
+.bajar{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:12px}
+.bajar span{width:1px;height:44px;background:linear-gradient(var(--dorado),transparent);animation:gota 1.6s infinite}
+@keyframes gota{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-					<!-- Cards con bordes dorados -->
-					<div class="grid grid-cols-12 gap-4 md:gap-6">
-						<div class="col-span-12 md:col-span-6 card-shine bg-gradient-to-br from-[#c9b086]/20 to-[#c9b086]/10 backdrop-blur-sm border border-[#c9b086]/30 rounded-2xl p-4 md:p-8 hover:border-[#c9b086]/50 hover:shadow-lg hover:shadow-[#c9b086]/10 transition-all duration-500 scroll-animate" data-delay="0">
-							<div class="w-12 h-12 rounded-full bg-[#c9b086]/20 flex items-center justify-center mb-4 animate-float">
-								<svg class="w-6 h-6 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-								</svg>
-							</div>
-							<h3 class="text-2xl font-bold text-[#fff5e7] mb-3">Herramientas Propias</h3>
-							<p class="text-white/70 leading-relaxed mb-4">{page.tools.body}</p>
-						
-						</div>
+section.bloque{padding:130px 0;position:relative}
+.velo{background:linear-gradient(180deg,rgba(17,24,32,0),rgba(17,24,32,.9) 12%,rgba(17,24,32,.9) 88%,rgba(17,24,32,0))}
 
-						<div class="col-span-12 md:col-span-6 card-shine bg-white/5 backdrop-blur-sm border border-[#c9b086]/20 rounded-2xl p-4 md:p-8 hover:border-[#c9b086]/40 hover:shadow-lg hover:shadow-[#c9b086]/10 transition-all duration-500 scroll-animate" data-delay="100">
-							<div class="w-12 h-12 rounded-full bg-[#c9b086]/20 flex items-center justify-center mb-4 animate-float" style="animation-delay: 0.5s;">
-								<svg class="w-6 h-6 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-								</svg>
-							</div>
-							<h3 class="text-2xl font-bold text-[#fff5e7] mb-4">Mejora Continua</h3>
-							<p class="text-white/70 leading-relaxed">Se debe realizar un monitoreo constante del desempeño del negocio y la plataforma, identificando oportunidades para mejoras estratégicas y funcionales.</p>
-						</div>
+/* propuesta: el texto se enciende al bajar */
+.manifiesto p.m{font-size:clamp(26px,3vw,44px);font-weight:300;line-height:1.3;max-width:1120px;margin:0}
+.manifiesto .w{opacity:.14}
 
-						<div class="col-span-12 card-shine bg-white/5 backdrop-blur-sm border border-[#c9b086]/20 rounded-2xl p-4 md:p-8 hover:border-[#c9b086]/40 hover:shadow-lg hover:shadow-[#c9b086]/10 transition-all duration-500 scroll-animate" data-delay="200">
-							<div class="flex flex-col md:flex-row md:items-start gap-4">
-								<div class="w-12 h-12 rounded-full bg-[#c9b086]/20 flex items-center justify-center flex-shrink-0 animate-float" style="animation-delay: 1s;">
-									<svg class="w-6 h-6 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-									</svg>
-								</div>
-								<div>
-									<h3 class="text-2xl font-bold text-[#fff5e7] mb-3">{page.deliverables.title}</h3>
-									<p class="text-white/70 leading-relaxed">Los dashboards y reportes constituyen entregables periódicos cruciales para la gestión organizacional. Mientras que los reportes estructuran la información para identificar tendencias, los dashboards transforman datos complejos en visualizaciones dinámicas e interactivas.</p>
-								</div>
-							</div>
-						</div>
+/* pilares: el ciclo, fijo mientras se recorre */
+.pilares{height:100vh;display:flex;align-items:center;overflow:hidden}
+.pilares .cont{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.ciclo{position:relative;width:min(460px,80vw);aspect-ratio:1;margin:0 auto}
+.ciclo svg{width:100%;height:100%;overflow:visible}
+.ciclo .base{fill:none;stroke:rgba(79,179,187,.22);stroke-width:1.5}
+.ciclo .traza{fill:none;stroke:url(#gradCiclo);stroke-width:3;stroke-linecap:round}
+.ciclo .interno{fill:none;stroke:rgba(201,176,134,.18);stroke-width:1}
+.ciclo .punto{fill:var(--noche);stroke:rgba(79,179,187,.5);stroke-width:1.5;transition:fill .4s,stroke .4s,r .4s}
+.ciclo .punto.on{fill:var(--dorado);stroke:var(--dorado)}
+.ciclo .rot{font-size:12px;letter-spacing:.24em;fill:var(--suave);text-transform:uppercase;transition:fill .4s}
+.ciclo .rot.on{fill:var(--dorado)}
+.ciclo .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ciclo .centro b{font-size:clamp(56px,7vw,96px);font-weight:300;color:var(--dorado);line-height:1;font-variant-numeric:tabular-nums}
+.ciclo .centro span{font-size:12px;letter-spacing:.3em;color:var(--suave);margin-top:8px}
+.textos{position:relative;min-height:320px}
+.pilar{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.pilar:first-child{opacity:1}
+.pilar h3{font-size:clamp(36px,4.4vw,64px);color:#f4f2ee;line-height:1.05}
+.pilar p{font-size:19px;line-height:1.7;color:var(--suave);max-width:500px;margin:24px 0 0}
+@media (max-width:900px){.pilares .cont{grid-template-columns:minmax(0,1fr);gap:24px}.ciclo{width:min(300px,70vw)}.textos{min-height:260px}.pilar h3{font-size:34px}.pilar p{font-size:16px}}
 
-						<div class="col-span-12 sm:col-span-6 md:col-span-4 card-shine bg-white/5 backdrop-blur-sm border border-[#c9b086]/20 rounded-2xl p-4 md:p-6 hover:border-[#c9b086]/40 hover:shadow-lg hover:shadow-[#c9b086]/10 hover:-translate-y-1 transition-all duration-500 scroll-animate" data-delay="300">
-							<div class="flex items-center gap-3 mb-4">
-								<div class="w-10 h-10 rounded-full bg-[#c9b086]/20 flex items-center justify-center">
-									<svg class="w-5 h-5 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-									</svg>
-								</div>
-								<h3 class="text-[#fff5e7] font-semibold">Auditorías</h3>
-							</div>
-							<p class="text-white/60 text-sm leading-relaxed">Punto de inicio esencial para impulsar el siguiente paso. Ofrecemos perspectivas valiosas para evaluar el desempeño e identificar áreas de mejora.</p>
-						</div>
+/* herramientas y entregables */
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px;perspective:1200px}
+.uni{position:relative;min-height:420px;padding:42px;border:1px solid rgba(201,176,134,.25);background:radial-gradient(600px 300px at var(--mx,50%) var(--my,0%),rgba(201,176,134,.18),rgba(26,37,53,.7) 60%);transform-style:preserve-3d;transition:transform .15s ease-out;display:flex;flex-direction:column;justify-content:flex-end}
+.uni .rombo{position:absolute;top:42px;left:42px;width:60px;height:60px;border:1px solid var(--teal2);transform:rotate(45deg) translateZ(40px)}
+.uni .rombo::after{content:"";position:absolute;inset:10px;border:1px solid var(--dorado)}
+.uni i{font-style:normal;font-size:12px;letter-spacing:.3em;color:var(--teal2);transform:translateZ(20px)}
+.uni h3{font-size:clamp(30px,3vw,40px);color:#f4f2ee;margin-top:14px;transform:translateZ(30px)}
+.uni p{color:var(--suave);line-height:1.7;font-size:17px;margin:16px 0 0;transform:translateZ(20px)}
+@media (max-width:900px){.dos{grid-template-columns:minmax(0,1fr)}.uni{min-height:0;padding:130px 26px 32px}.uni .rombo{top:36px;left:36px}}
 
-						<div class="col-span-12 sm:col-span-6 md:col-span-4 card-shine bg-white/5 backdrop-blur-sm border border-[#c9b086]/20 rounded-2xl p-4 md:p-6 hover:border-[#c9b086]/40 hover:shadow-lg hover:shadow-[#c9b086]/10 hover:-translate-y-1 transition-all duration-500 scroll-animate" data-delay="400">
-							<div class="flex items-center gap-3 mb-4">
-								<div class="w-10 h-10 rounded-full bg-[#c9b086]/20 flex items-center justify-center">
-									<svg class="w-5 h-5 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-									</svg>
-								</div>
-								<h3 class="text-[#fff5e7] font-semibold">Procesos</h3>
-							</div>
-							<p class="text-white/60 text-sm leading-relaxed">Identificamos los procesos que necesitan optimización. Esta etapa es crucial para mejorar la eficiencia y sostenibilidad de la empresa.</p>
-						</div>
+/* integraciones */
+.integ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.integ h2.grande{font-size:clamp(36px,3.8vw,56px)}
+.integ p.txt{color:var(--suave);line-height:1.7;font-size:17px;margin:24px 0 0;max-width:440px}
+.redes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.integra{aspect-ratio:1;background:rgba(244,242,238,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;position:relative;overflow:hidden;transition:transform .3s}
+.integra img{max-height:44%;max-width:80%;width:auto;object-fit:contain}
+.integra small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#4b5563}
+.integra::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--dorado));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.integra:hover{transform:translateY(-6px)}
+.integra:hover::before{transform:scaleX(1)}
+@media (max-width:980px){.integ{grid-template-columns:minmax(0,1fr)}.redes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-						<div class="col-span-12 sm:col-span-6 md:col-span-4 card-shine bg-white/5 backdrop-blur-sm border border-[#c9b086]/20 rounded-2xl p-4 md:p-6 hover:border-[#c9b086]/40 hover:shadow-lg hover:shadow-[#c9b086]/10 hover:-translate-y-1 transition-all duration-500 scroll-animate" data-delay="500">
-							<div class="flex items-center gap-3 mb-4">
-								<div class="w-10 h-10 rounded-full bg-[#c9b086]/20 flex items-center justify-center">
-									<svg class="w-5 h-5 text-[#c9b086]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-									</svg>
-								</div>
-								<h3 class="text-[#fff5e7] font-semibold">Información</h3>
-							</div>
-							<p class="text-white/60 text-sm leading-relaxed">La gestión eficaz de la información nos permite convertir datos en conocimiento accesible para facilitar decisiones estratégicas.</p>
-						</div>
-					</div>
-				</div>
-			</section>
-		</main>
+/* contacto con mapa */
+.contacto{padding:150px 0 120px}
+.contGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.contacto h2{font-size:clamp(40px,4.4vw,68px);line-height:1.02}
+.contacto h2 em{font-style:normal;color:var(--dorado)}
+.datos{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px}
+.datos li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid rgba(201,176,134,.14)}
+.datos span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal2)}
+.datos a{text-decoration:none;font-size:17px;color:#f4f2ee;transition:color .2s}
+.datos a:hover{color:var(--dorado)}
+.contacto .acciones{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.mapa{position:relative;aspect-ratio:4/3.4;border:1px solid rgba(201,176,134,.3);overflow:hidden;background:var(--noche2)}
+.mapa::before{content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;box-shadow:inset 0 0 80px rgba(17,24,32,.55)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.92) brightness(.95)}
+.mapa .ver{position:absolute;z-index:3;left:18px;bottom:18px;min-height:44px}
+@media (max-width:900px){.contGrid{grid-template-columns:minmax(0,1fr);gap:40px}.datos li{grid-template-columns:minmax(0,1fr);gap:6px}}
 
-		<Footer />
+/* footer */
+.pie{position:relative;z-index:1;background:#0d1319;border-top:1px solid rgba(201,176,134,.18);padding:80px 0 0;color:var(--suave);font-size:15px}
+.pieGrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:56px}
+.pieMarca img{height:130px;width:auto}
+.pieMarca p{margin:24px 0 0;max-width:420px;line-height:1.7}
+.pie h4{margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado)}
+.pie ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.pie li a,.pie li button{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:var(--suave);background:none;border:0;padding:0;font:inherit;cursor:pointer;transition:color .2s}
+.pie li a:hover,.pie li button:hover{color:#f4f2ee}
+.pieBase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px;padding:26px 0 32px;border-top:1px solid rgba(201,176,134,.12);font-size:13px;color:rgba(240,237,232,.45)}
+@media (max-width:900px){.pieGrid{grid-template-columns:minmax(0,1fr);gap:40px}.pieMarca img{height:84px}}
 
-		<script>
-			// Scroll animations with stagger
-			const observerOptions = {
-				threshold: 0.1,
-				rootMargin: '0px 0px -50px 0px'
-			};
+.copiarMail{cursor:pointer}
+button.copiarMail:not(.btn){font:inherit;background:none;border:0;padding:0;text-align:left;color:#f4f2ee;font-size:17px;transition:color .2s}
+button.copiarMail:not(.btn):hover{color:var(--dorado)}
+.pie button.copiarMail:not(.btn){font-size:inherit;color:var(--suave)}
+.pie button.copiarMail:not(.btn):hover{color:#f4f2ee}
+.aviso{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,16px);display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--noche2);border:1px solid var(--dorado);color:#f4f2ee;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+.aviso svg{color:var(--dorado);flex:none}
+/* menú en celular */
+.menuBtn{display:none;width:48px;height:48px;align-items:center;justify-content:center;border:1px solid rgba(201,176,134,.45);background:transparent;color:var(--dorado);cursor:pointer}
+.menuBtn svg{width:22px;height:22px}
+.menuBtn .x{display:none}
+.barra.abierta .menuBtn .x{display:block}
+.barra.abierta .menuBtn .rayas{display:none}
+@media (max-width:1180px){
+  .menuBtn{display:inline-flex}
+  .barra .acciones{display:flex;align-items:center;gap:10px}
+  .barra.abierta{background:var(--noche)}
+  .barra.abierta nav{display:flex;position:fixed;left:0;right:0;top:var(--alto,96px);bottom:0;flex-direction:column;gap:0;padding:24px 18px 40px;background:var(--noche);overflow:auto;font-size:15px}
+  .barra.abierta nav a,.barra.abierta nav button{display:flex;align-items:center;min-height:60px;border-bottom:1px solid rgba(201,176,134,.14);text-align:left;width:100%}
+}
+@media (max-width:560px){.barra .acciones .btn{display:none}}
+.aparece{opacity:0;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none}.manifiesto .w{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-			const scrollObserver = new IntersectionObserver((entries) => {
-				entries.forEach(entry => {
-					if (entry.isIntersecting) {
-						const delay = parseInt(entry.target.getAttribute('data-delay') || '0');
-						setTimeout(() => {
-							entry.target.classList.add('visible');
-						}, delay);
-						scrollObserver.unobserve(entry.target);
-					}
-				});
-			}, observerOptions);
+<header class="barra" id="barra">
+  <div class="cont">
+    <a class="logo" href="#inicio" aria-label="DC Smart, inicio"><img src="/landing/isotipo-dcsmart.png" alt=""><span><b>DC<strong>SMART</strong></b><small>SOLUCIONES TECNOLÓGICAS</small></span></a>
+    <nav aria-label="Principal" id="menuNav">
+      <a class="volver" href="/">← DC Management</a><a href="#propuesta">Propuesta</a><a href="#pilares">Pilares</a><a href="#herramientas">Herramientas</a><a href="#integraciones">Integraciones</a><a href="#contacto">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <a class="btn btn-oro" href="#contacto" style="min-height:44px;padding:0 22px">Hablemos</a>
+      <button type="button" class="menuBtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><svg class="rayas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
 
-			document.querySelectorAll('.scroll-animate').forEach(el => {
-				scrollObserver.observe(el);
-			});
-		</script>
-	</body>
+<main>
+  <section class="portada" id="inicio">
+    <div class="fijo">
+      <div class="cont" style="width:100%">
+        <div class="primera">
+          <p class="eti">DC Smart · Transformación digital</p>
+          <h1><span class="l1">Soluciones</span><br><span class="oro l2">tecnológicas.</span></h1>
+          <p class="bajada">Nuestra misión es impulsar la transformación digital de empresas, combinando nuestros años de experiencia técnica y contable con una profunda comprensión de las necesidades de cada negocio.</p>
+          <div class="acciones">
+            <a class="btn btn-oro" id="wa1" target="_blank" rel="noopener">Contactanos</a>
+            <a class="btn btn-linea" href="#propuesta">Ver la propuesta</a>
+          </div>
+        </div>
+      </div>
+      <div class="bajar">Deslizá<span></span></div>
+    </div>
+  </section>
+
+  <section class="bloque velo manifiesto" id="propuesta">
+    <div class="cont">
+      <p class="eti">Nuestra propuesta</p>
+      <p class="m" id="manifiesto"></p>
+    </div>
+  </section>
+
+  <section class="pilares velo" id="pilares">
+    <div class="cont">
+      <div class="ciclo" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs><linearGradient id="gradCiclo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb3bb"/><stop offset="1" stop-color="#c9b086"/></linearGradient></defs>
+          <path class="base" d="M200 30 L370 200 L200 370 L30 200 Z"/>
+          <path class="interno" d="M200 80 L320 200 L200 320 L80 200 Z"/>
+          <path class="traza" id="traza" d="M200 30 L370 200 L200 370 L30 200 Z"/>
+          <circle class="punto" cx="200" cy="30" r="9"/><circle class="punto" cx="370" cy="200" r="9"/><circle class="punto" cx="200" cy="370" r="9"/><circle class="punto" cx="30" cy="200" r="9"/>
+          <text class="rot" x="200" y="6" text-anchor="middle">Auditorías</text>
+          <text class="rot" x="392" y="204" text-anchor="start">Procesos</text>
+          <text class="rot" x="200" y="402" text-anchor="middle">Información</text>
+          <text class="rot" x="8" y="204" text-anchor="end">Mejora</text>
+        </svg>
+        <div class="centro"><b id="paso">01</b><span>DE 04</span></div>
+      </div>
+      <div>
+        <p class="eti">Los cuatro pilares de la mejora continua</p>
+        <div class="textos" id="textos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="herramientas">
+    <div class="cont">
+      <p class="eti">Herramientas y entregables</p>
+      <h2 class="grande">Datos ordenados,<br><em>decisiones a tiempo.</em></h2>
+      <div class="dos">
+        <article class="uni aparece"><span class="rombo"></span><i>Herramientas propias</i><h3>Procesos ágiles, datos en orden.</h3><p>Nuestras herramientas nos permiten agilizar los procesos y mantener los datos organizados. Esto es fundamental para generar reportes dinámicos de manera oportuna y efectiva.</p></article>
+        <article class="uni aparece"><span class="rombo"></span><i>Presentaciones y entregables</i><h3>Reportes y dashboards periódicos.</h3><p>Los reportes estructuran la información para identificar tendencias; los dashboards transforman datos complejos en visualizaciones dinámicas e interactivas.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="integraciones">
+    <div class="cont integ">
+      <div>
+        <p class="eti">Integraciones</p>
+        <h2 class="grande">Conectados con<br><em>las herramientas que ya usás.</em></h2>
+        <p class="txt">Tomamos los datos de tus sistemas de venta, facturación y e-commerce para que la información llegue sola y ordenada.</p>
+      </div>
+      <div class="redes" id="redes"></div>
+    </div>
+  </section>
+
+  <section class="contacto velo" id="contacto">
+    <div class="cont contGrid">
+      <div>
+        <p class="eti">Contacto</p>
+        <h2>¿Digitalizamos<br><em>tu gestión?</em></h2>
+        <ul class="datos">
+          <li><span>Dirección</span><a href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Av. Luis María Campos 1161, Buenos Aires</a></li>
+          <li><span>Teléfono</span><a href="tel:+5491140863066">+54 9 11 4086-3066</a></li>
+          <li><span>Mail</span><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn-oro" id="wa2" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <button type="button" class="btn btn-linea copiarMail" data-mail="info@dcmanagement.com.ar">Copiar mail</button>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3285.5246015366292!2d-58.43991509999999!3d-34.5655903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5ddea7f088b%3A0x4c3b30348c9a1315!2sDC%20Management!5e0!3m2!1ses!2sar!4v1767678943775!5m2!1ses!2sar" title="Mapa: DC Management en Av. Luis María Campos 1161" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="btn btn-oro ver" href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <div class="pieGrid">
+      <div class="pieMarca"><img src="/landing/logo-dcsmart.png" alt="DC Smart"><p>Impulsamos la transformación digital de empresas, combinando experiencia técnica y contable con una profunda comprensión de cada negocio.</p></div>
+      <div><h4>Navegación</h4><ul><li><a href="/">DC Management</a></li><li><a href="#propuesta">Propuesta</a></li><li><a href="#pilares">Pilares</a></li><li><a href="#herramientas">Herramientas</a></li><li><a href="#integraciones">Integraciones</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul>
+        <li><a href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Av. Luis María Campos 1161</a></li>
+        <li><a href="tel:+5491140863066">+54 9 11 4086-3066</a></li>
+        <li><a href="https://wa.me/5491140863066" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
+      </ul></div>
+    </div>
+    <div class="pieBase"><span>© <span class="anio">2026</span> DC Management. Todos los derechos reservados.</span><span>Diseñado y desarrollado por Agustín Lozano</span></div>
+  </div>
+</footer>
+
+<script is:inline src="/landing/datos.js"></script>
+<script is:inline>
+// ---------- Contenido (de src/content/siteContent.json y src/pages/dc-smart.astro) ----------
+(function(){
+  var D=DC,$=function(i){return document.getElementById(i)};
+  var PROPUESTA='La mejora continua no es un destino, sino un compromiso constante que exige evaluación, ajuste y evolución. Para que este ciclo sea permanente y sostenible, integramos auditorías regulares, optimización de procesos, información y nuevas tecnologías como pilares de acción.';
+  var PILARES=[
+    {t:'Auditorías',d:'Punto de inicio esencial para impulsar el siguiente paso. Ofrecemos perspectivas valiosas para evaluar el desempeño e identificar áreas de mejora.'},
+    {t:'Procesos',d:'Identificamos los procesos que necesitan optimización. Esta etapa es crucial para mejorar la eficiencia y sostenibilidad de la empresa.'},
+    {t:'Información',d:'La gestión eficaz de la información nos permite convertir datos en conocimiento accesible para facilitar decisiones estratégicas.'},
+    {t:'Mejora continua',d:'Monitoreamos de forma constante el desempeño del negocio y de la plataforma, identificando oportunidades de mejora estratégicas y funcionales.'}
+  ];
+  $('manifiesto').innerHTML=PROPUESTA.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  $('textos').innerHTML=PILARES.map(function(p){return '<div class="pilar"><h3>'+p.t+'</h3><p>'+p.d+'</p></div>'}).join('');
+  $('redes').innerHTML=D.integraciones.map(function(x){return '<div class="integra aparece"><img src="'+x.f+'" alt="" loading="lazy"><small>'+x.n+'</small></div>'}).join('');
+  $('wa1').href=$('wa2').href=D.contacto.whatsapp;
+  document.querySelectorAll('.anio').forEach(function(a){a.textContent=new Date().getFullYear()});
+})();
+</script>
+
+<script is:inline>
+// el mail se copia al portapapeles
+(function(){
+  var aviso=document.createElement('div');aviso.className='aviso';aviso.setAttribute('role','status');
+  aviso.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span>';
+  document.body.appendChild(aviso);
+  var t=null;
+  function avisar(txt){aviso.querySelector('span').textContent=txt;aviso.classList.add('ver');clearTimeout(t);t=setTimeout(function(){aviso.classList.remove('ver')},2200)}
+  function copiar(txt){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);
+    return new Promise(function(ok,mal){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():mal()}catch(e){mal(e)}a.remove()});
+  }
+  document.querySelectorAll('.copiarMail').forEach(function(b){b.addEventListener('click',function(){
+    copiar(b.dataset.mail).then(function(){avisar('Mail copiado: '+b.dataset.mail)},function(){avisar('No se pudo copiar. El mail es '+b.dataset.mail)});
+  })});
+})();
+</script>
+<script is:inline>
+// menú en celular
+(function(){
+  var barra=document.getElementById('barra'),btn=document.getElementById('menuBtn');
+  function poner(abrir){barra.classList.toggle('abierta',abrir);btn.setAttribute('aria-expanded',abrir);btn.setAttribute('aria-label',abrir?'Cerrar menú':'Abrir menú');barra.style.setProperty('--alto',barra.querySelector('.cont').offsetHeight+'px');document.documentElement.style.overflow=abrir?'hidden':''}
+  btn.addEventListener('click',function(){poner(!barra.classList.contains('abierta'))});
+  barra.querySelectorAll('nav a,nav button').forEach(function(a){a.addEventListener('click',function(){poner(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&barra.classList.contains('abierta'))poner(false)});
+})();
+</script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline>
+// ---------- Movimiento ----------
+(function(){
+  gsap.registerPlugin(ScrollTrigger);
+  var quieto=DCu.sinMovimiento,lenis=null;
+  if(!quieto){
+    lenis=new Lenis({lerp:.14,wheelMultiplier:1.15});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();lenis.scrollTo(d,{duration:1})}})});
+  }
+  ScrollTrigger.create({start:60,onUpdate:function(s){document.getElementById('barra').classList.toggle('llena',s.scroll()>60)}});
+
+  // portada
+  gsap.from('.portada .l1,.portada .l2,.portada .bajada,.portada .acciones,.portada .eti',{y:50,opacity:0,duration:1,stagger:.08,ease:'expo.out',delay:.1});
+  gsap.timeline({scrollTrigger:{trigger:'.portada',start:'top top',end:'bottom bottom',scrub:.5}}).to('.primera',{opacity:0,y:-70,duration:1}).to('.bajar',{opacity:0,duration:.3},0);
+  window.__progresoPortada=0;
+  ScrollTrigger.create({trigger:'.portada',start:'top top',end:'bottom bottom',onUpdate:function(s){window.__progresoPortada=s.progress}});
+
+  ScrollTrigger.batch('.aparece',{start:'top 92%',onEnter:function(els){gsap.to(els,{opacity:1,y:0,duration:.8,stagger:.05,ease:'expo.out'})}});
+  gsap.to('.manifiesto .w',{opacity:1,stagger:.03,ease:'none',scrollTrigger:{trigger:'#manifiesto',start:'top 85%',end:'bottom 50%',scrub:true}});
+
+  // pilares: la línea recorre el rombo y cada vértice enciende su pilar
+  var traza=document.getElementById('traza'),largo=traza.getTotalLength();
+  var puntos=document.querySelectorAll('.ciclo .punto'),rotulos=document.querySelectorAll('.ciclo .rot'),pilares=document.querySelectorAll('.pilar'),paso=document.getElementById('paso');
+  traza.style.strokeDasharray=largo;traza.style.strokeDashoffset=largo;
+  var actual=-1;
+  function marcar(i){
+    if(i===actual)return;actual=i;
+    paso.textContent=String(i+1).padStart(2,'0');
+    puntos.forEach(function(p,k){p.classList.toggle('on',k<=i)});
+    rotulos.forEach(function(r,k){r.classList.toggle('on',k===i)});
+    pilares.forEach(function(p,k){gsap.to(p,{opacity:k===i?1:0,y:k===i?0:(k<i?-24:24),duration:quieto?0:.5,ease:'power3.out'})});
+  }
+  marcar(0);
+  ScrollTrigger.create({trigger:'#pilares',start:'top top',end:'+=220%',pin:true,scrub:.4,onUpdate:function(s){
+    traza.style.strokeDashoffset=largo*(1-s.progress);
+    marcar(Math.min(3,Math.floor(s.progress*4)));
+  }});
+
+  // inclinación con el mouse
+  document.querySelectorAll('.uni').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*10)+'deg)';c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+})();
+</script>
+
+<script is:inline type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script is:inline type="module">
+// ---------- Escena 3D: los rombos del logo (más teal: la parte tecnológica) ----------
+import * as THREE from 'three';
+const canvas=document.getElementById('gl');
+const render=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+render.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const escena=new THREE.Scene();
+escena.fog=new THREE.FogExp2(0x111820,.045);
+const cam=new THREE.PerspectiveCamera(42,1,.1,100);
+cam.position.set(0,0,14);
+escena.add(new THREE.AmbientLight(0x6f8aa8,.6));
+const l1=new THREE.PointLight(0x4fb3bb,70,40);l1.position.set(6,4,8);escena.add(l1);
+const l2=new THREE.PointLight(0xc9b086,40,40);l2.position.set(-6,-3,6);escena.add(l2);
+const grupo=new THREE.Group();escena.add(grupo);
+const colores=[0x087c85,0x4fb3bb,0x8ad3d8,0xc9b086];
+const rombos=[];
+for(let i=0;i<4;i++){
+  const r=new THREE.Mesh(new THREE.TorusGeometry(2.6,.11+(i===3?.03:0),20,4),new THREE.MeshStandardMaterial({color:colores[i],metalness:.85,roughness:.25,emissive:colores[i],emissiveIntensity:.45}));
+  r.position.set(0,-.55+i*.38,-i*.7);grupo.add(r);rombos.push(r);
+}
+// Una retícula de puntos teal: datos que se ordenan
+const filas=22,cols=34,pos=new Float32Array(filas*cols*3);let k=0;
+for(let f=0;f<filas;f++)for(let c=0;c<cols;c++){pos[k++]=(c-cols/2)*1.1;pos[k++]=(f-filas/2)*1.1;pos[k++]=-14+Math.random()*1.5}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const red=new THREE.Points(pg,new THREE.PointsMaterial({color:0x4fb3bb,size:.06,transparent:true,opacity:.55}));
+escena.add(red);
+const tunel=new THREE.Group();escena.add(tunel);
+for(let i=0;i<12;i++){
+  const r=new THREE.Mesh(new THREE.TorusGeometry(3.6+i*.15,.02,8,4),new THREE.MeshBasicMaterial({color:i%4===0?0xc9b086:0x4fb3bb,transparent:true,opacity:.3}));
+  r.position.z=-4-i*3.2;r.rotation.z=i*.08;tunel.add(r);
+}
+function tam(){const w=innerWidth,h=innerHeight;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(w>900){grupo.position.set(5.6,0,0);grupo.scale.setScalar(1)}else{grupo.position.set(2.4,3.6,-3);grupo.scale.setScalar(.62)}}
+addEventListener('resize',tam);tam();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reloj=new THREE.Clock();
+(function cuadro(){
+  requestAnimationFrame(cuadro);
+  const t=reloj.getElapsedTime(),p=window.__progresoPortada||0,y=scrollY/innerHeight;
+  if(!quieto){
+    rombos.forEach((r,i)=>{r.rotation.x=Math.sin(t*.5+i)*.25+my*.4;r.rotation.y=Math.sin(t*.45+i*.4)*.55+mx*.6});
+    grupo.rotation.y=p*Math.PI*1.2;
+    red.position.y=y*.8;red.rotation.z=Math.sin(t*.1)*.05;
+    tunel.rotation.z=t*.04;
+  }
+  cam.position.z=14-p*22;
+  cam.position.x+=(mx*1.2-cam.position.x)*.08;cam.position.y+=(-my*.8-cam.position.y)*.08;
+  cam.lookAt(0,0,cam.position.z-10);
+  canvas.style.opacity=String(Math.max(.22,1-Math.max(0,y-1.5)*.6));
+  render.render(escena,cam);
+})();
+</script>
+</body>
 </html>

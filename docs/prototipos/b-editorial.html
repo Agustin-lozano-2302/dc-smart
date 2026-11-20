@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo B · Editorial en luz — DC Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..600;1,9..144,200..500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f4ede1;--crema2:#ebe0cc;--tinta:#16202e;--gris:#4a5566;--teal:#087c85;--oro:#a8895a;--oroClaro:#c9b086;--noche:#16202e}
+*{box-sizing:border-box}
+html{background:var(--crema)}
+body{margin:0;font-family:Raleway,system-ui,sans-serif;color:var(--tinta);background:var(--crema);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:Fraunces,Georgia,serif}
+.cont{max-width:1320px;margin:0 auto;padding:0 40px}
+@media (max-width:700px){.cont{padding:0 20px}}
+.eti{font-size:12px;letter-spacing:.36em;text-transform:uppercase;font-weight:600;color:var(--teal);margin:0}
+h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block}
+
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--teal);pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:multiply}
+.cursor.grande{width:64px;height:64px;background:rgba(201,176,134,.55)}
+@media (hover:none){.cursor{display:none}}
+
+/* barra */
+.barra{position:fixed;top:0;left:0;right:0;z-index:30;mix-blend-mode:difference;color:#f4ede1}
+.barra .cont{display:flex;justify-content:space-between;align-items:center;height:88px}
+.marca{font-size:13px;letter-spacing:.4em;text-transform:uppercase;font-weight:600;text-decoration:none}
+.barra nav{display:flex;gap:32px;font-size:14px}
+.barra nav a{text-decoration:none;position:relative}
+.barra nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.barra nav a:hover::after{transform:scaleX(1);transform-origin:left}
+@media (max-width:900px){.barra nav{display:none}}
+
+/* portada */
+.portada{min-height:100vh;padding:150px 0 60px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.portada h1{font-size:clamp(64px,12.5vw,210px);line-height:.88}
+.portada h1 em{font-style:italic;color:var(--teal);font-weight:200}
+.portada .pie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:56px}
+.portada .pie p{margin:0;font-size:18px;line-height:1.65;color:var(--gris);max-width:440px}
+.boton{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 32px;border-radius:999px;background:var(--tinta);color:var(--crema);text-decoration:none;font-weight:600;font-size:15px;transition:background .3s,transform .3s}
+.boton:hover{background:var(--teal);transform:translateY(-2px)}
+.boton.claro{background:transparent;border:1px solid var(--tinta);color:var(--tinta)}
+.boton.claro:hover{background:var(--tinta);color:var(--crema)}
+.rombos{position:absolute;right:4vw;top:120px;width:min(36vw,520px);pointer-events:none}
+.rombos path{fill:none;stroke-width:1.2}
+@media (max-width:900px){.portada .pie{grid-template-columns:minmax(0,1fr)}.rombos{opacity:.35}}
+
+/* negocios */
+.negocios{padding:180px 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+.negocios .lado{position:sticky;top:140px;align-self:start}
+.negocios p.grande{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(30px,3.6vw,58px);line-height:1.18;margin:0}
+.negocios .w{color:rgba(22,32,46,.14)}
+@media (max-width:900px){.negocios{grid-template-columns:minmax(0,1fr)}.negocios .lado{position:static}}
+
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.numeros>div{padding:40px 32px 48px 0;border-right:1px solid var(--crema2)}
+.numeros>div:last-child{border-right:0}
+.numeros b{display:block;font-family:Fraunces,Georgia,serif;font-weight:200;font-size:clamp(56px,7vw,120px);line-height:1;font-variant-numeric:tabular-nums}
+.numeros span{display:block;margin-top:14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+@media (max-width:760px){.numeros{grid-template-columns:minmax(0,1fr)}}
+
+/* servicios */
+.servicios{padding:180px 0 140px}
+.servicios .cab{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.servicios h2{font-size:clamp(48px,6.4vw,104px);line-height:.95}
+.lista{border-top:1px solid var(--tinta)}
+.fila{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--crema2);align-items:baseline;overflow:hidden}
+.fila::before{content:"";position:absolute;inset:0;background:var(--tinta);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.fila:hover::before{transform:none}
+.fila>*{position:relative;z-index:1;transition:color .4s,transform .55s cubic-bezier(.7,0,.2,1)}
+.fila:hover>*{color:var(--crema)}
+.fila:hover h3{transform:translateX(24px)}
+.fila .n{font-weight:600;color:var(--teal)}
+.fila h3{font-size:clamp(26px,2.6vw,40px);font-weight:400}
+.fila p{margin:0;color:var(--gris);line-height:1.6;font-size:17px}
+@media (max-width:760px){.fila{grid-template-columns:48px minmax(0,1fr)}.fila p{grid-column:2}}
+
+/* unidades */
+.unidades{padding:40px 0 180px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--tinta)}
+.uni{padding:48px 40px 48px 0;border-right:1px solid var(--crema2);text-decoration:none;display:flex;flex-direction:column;gap:20px;min-height:360px}
+.uni:last-child{border-right:0}
+.uni+.uni{padding-left:40px}
+.uni h3{font-size:clamp(40px,4vw,64px);font-style:italic;font-weight:200}
+.uni p{margin:0;color:var(--gris);line-height:1.65;max-width:360px}
+.uni .ir{margin-top:auto;font-weight:600;font-size:14px;display:inline-flex;gap:10px;align-items:center}
+.uni .ir i{display:inline-block;width:40px;height:1px;background:var(--tinta);transition:width .4s}
+.uni:hover .ir i{width:80px}
+@media (max-width:900px){.unidades{grid-template-columns:minmax(0,1fr)}.uni,.uni+.uni{padding:40px 0;border-right:0;border-bottom:1px solid var(--crema2)}}
+
+/* equipo */
+.equipo{background:var(--noche);color:var(--crema);padding:180px 0 200px;border-radius:40px 40px 0 0;position:relative;z-index:2}
+.equipo h2{font-size:clamp(52px,7vw,120px);line-height:.92}
+.equipo h2 em{color:var(--oroClaro);font-weight:200}
+.lideres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:96px 0 140px}
+.lider .foto{aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:#223042}
+.lider img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s}
+.lider:hover img{filter:none;transform:scale(1.05)}
+.lider b{display:block;margin-top:16px;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px}
+.lider span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--oroClaro)}
+@media (max-width:900px){.lideres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.columnas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:40px}
+.col:nth-child(2){margin-top:120px}.col:nth-child(3){margin-top:40px}.col:nth-child(4){margin-top:180px}
+.pers .foto{aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#223042}
+.pers img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pers:hover img{transform:scale(1.06)}
+.pers .ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:72px;font-weight:200;color:var(--oroClaro)}
+.pers b{display:block;margin-top:14px;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px}
+.pers span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9fb0c2}
+@media (max-width:900px){.columnas{grid-template-columns:repeat(2,minmax(0,1fr))}.col{margin-top:0!important}}
+
+/* clientes y alianzas */
+.clientes{padding:160px 0 40px}
+.cinta{overflow:hidden;border-top:1px solid var(--crema2);border-bottom:1px solid var(--crema2);padding:28px 0;margin-top:48px}
+.cinta .pista{display:flex;align-items:center;gap:72px;width:max-content}
+.cinta img{height:64px;width:auto;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1);opacity:.8;transition:filter .4s,opacity .4s}
+.cinta img:hover{filter:none;opacity:1}
+.socios{padding:120px 0 160px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.socios h3{font-size:36px;font-weight:300}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-left:1px solid var(--crema2);border-top:1px solid var(--crema2)}
+.logos>*{height:110px;display:flex;align-items:center;justify-content:center;padding:22px;border-right:1px solid var(--crema2);border-bottom:1px solid var(--crema2);transition:background .4s}
+.logos>*:hover{background:#fff}
+.logos img{max-height:54px;width:auto;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1);transition:filter .4s}
+.logos>*:hover img{filter:none}
+@media (max-width:900px){.socios{grid-template-columns:minmax(0,1fr)}}
+
+/* contacto */
+.contacto{padding:120px 0 60px;overflow:hidden}
+.contacto .enorme{font-family:Fraunces,Georgia,serif;font-weight:200;font-size:clamp(80px,19vw,330px);line-height:.85;letter-spacing:-.04em;white-space:nowrap;margin:0}
+.contacto .enorme em{color:var(--teal)}
+.contacto .datos{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-top:64px;padding-top:40px;border-top:1px solid var(--tinta)}
+.contacto .datos p{margin:0;color:var(--gris);line-height:1.8}
+@media (prefers-reduced-motion:reduce){.negocios .w{color:inherit}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="barra">
+  <div class="cont">
+    <a class="marca" href="#inicio">DC Management</a>
+    <nav aria-label="Principal"><a href="#negocios">Negocios</a><a href="#servicios">Servicios</a><a href="#unidades">Unidades</a><a href="#equipo">Equipo</a><a href="#alianzas">Alianzas</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada cont" id="inicio">
+    <svg class="rombos" viewBox="0 0 400 440" aria-hidden="true">
+      <path d="M200 10 L390 200 L200 390 L10 200 Z" stroke="#087c85"></path>
+      <path d="M200 30 L390 220 L200 410 L10 220 Z" stroke="#2aa3a6"></path>
+      <path d="M200 50 L390 240 L200 430 L10 240 Z" stroke="#c9b086"></path>
+    </svg>
+    <div>
+      <p class="eti" style="margin-bottom:36px">Estudio · Gestión · Tecnología</p>
+      <h1>
+        <span class="mask"><span>Tu <em>rentabilidad,</em></span></span>
+        <span class="mask"><span>nuestra gestión.</span></span>
+      </h1>
+    </div>
+    <div class="pie">
+      <p id="bajada"></p>
+      <p id="quienes" style="font-size:15px"></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="boton" id="wa1" target="_blank" rel="noopener">Contactanos</a></div>
+    </div>
+  </section>
+
+  <section class="cont negocios" id="negocios">
+    <div class="lado"><p class="eti">Negocios</p></div>
+    <div>
+      <p class="grande" id="manifiesto"></p>
+      <div class="numeros" id="numeros" style="margin-top:120px"></div>
+    </div>
+  </section>
+
+  <section class="cont servicios" id="servicios">
+    <div class="cab">
+      <h2>Áreas de<br><em style="font-style:italic;color:var(--teal)">cobertura</em></h2>
+      <p style="max-width:360px;color:var(--gris);line-height:1.65;margin:0">Soluciones integrales para potenciar tu negocio. Un modelo de gestión adaptable para pymes que necesitan orden, eficiencia y visión estratégica.</p>
+    </div>
+    <div class="lista" id="lista"></div>
+  </section>
+
+  <section class="cont" id="unidades">
+    <p class="eti" style="margin-bottom:32px">Unidades</p>
+    <div class="unidades" id="listaUnidades"></div>
+  </section>
+
+  <section class="equipo" id="equipo">
+    <div class="cont">
+      <p class="eti" style="color:var(--oroClaro);margin-bottom:32px">Nosotros</p>
+      <h2>Las personas<br><em>detrás del número.</em></h2>
+      <div class="lideres" id="lideres"></div>
+      <div class="columnas" id="columnas"></div>
+    </div>
+  </section>
+
+  <section class="clientes" id="alianzas">
+    <div class="cont"><h2 style="font-size:clamp(40px,5vw,80px)">Negocios que<br><em style="color:var(--teal)">confían en nosotros</em></h2></div>
+    <div class="cinta"><div class="pista" id="cinta"></div></div>
+  </section>
+  <section class="cont socios">
+    <div><p class="eti" style="margin-bottom:16px">Alianzas</p><h3>Conectamos con los mejores para potenciar tu negocio.</h3></div>
+    <div>
+      <div class="logos" id="aliados"></div>
+      <p class="eti" style="margin:56px 0 16px">Integraciones</p>
+      <div class="logos" id="integraciones"></div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="cont"><p class="eti" style="margin-bottom:24px">Contacto</p></div>
+    <p class="enorme" id="enorme">Hablemos<em>.</em> Hablemos<em>.</em></p>
+    <div class="cont">
+      <div class="datos">
+        <p id="datos"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="boton" id="wa2" target="_blank" rel="noopener">WhatsApp</a><a class="boton claro" id="mail">Mandanos un mail</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+  var D=DC,U=DCu,$=function(i){return document.getElementById(i)};
+  $('bajada').textContent=D.bajada;
+  $('quienes').textContent=D.quienes.split('. ')[0]+'.';
+  $('wa1').href=$('wa2').href=D.contacto.whatsapp;$('mail').href='mailto:'+D.contacto.mail;
+  $('datos').innerHTML=D.contacto.direccion+'<br>'+D.contacto.telefono+' · '+D.contacto.mail;
+  $('manifiesto').innerHTML=(D.negocios.titulo+' '+D.negocios.texto).split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  $('numeros').innerHTML=D.numeros.map(function(n){return '<div><b data-v="'+n.valor+'">+0</b><span>'+n.texto+'</span></div>'}).join('');
+  $('lista').innerHTML=D.servicios.map(function(s,i){return '<div class="fila"><span class="n">'+String(i+1).padStart(2,'0')+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p></div>'}).join('');
+  $('listaUnidades').innerHTML=D.unidades.map(function(u,i){return '<a class="uni" href="'+u.href+'"><span class="eti" style="color:var(--oro)">0'+(i+1)+'</span><h3>'+u.t+'</h3>'+(u.d?'<p>'+u.d+'</p>':'')+'<span class="ir">Conocer más <i></i></span></a>'}).join('');
+  $('lideres').innerHTML=D.direccion.concat(D.legales).map(function(p){return '<div class="lider"><div class="foto"><img src="'+p.f+'" alt="'+p.n+'" loading="lazy"></div><b>'+p.n+'</b><span>'+p.r+'</span></div>'}).join('');
+  var cols=[[],[],[],[]];D.equipo.forEach(function(p,i){cols[i%4].push(p)});
+  $('columnas').innerHTML=cols.map(function(c){return '<div class="col">'+c.map(function(p){return '<figure class="pers" style="margin:0"><div class="foto">'+(p.f?'<img src="'+p.f+'" alt="'+p.n+'" loading="lazy">':'<div class="ini">'+U.iniciales(p.n)+'</div>')+'</div><b>'+p.n+'</b><span>'+p.r+'</span></figure>'}).join('')+'</div>'}).join('');
+  var l=D.clientes.map(function(f){return '<img src="'+f+'" alt="" loading="lazy">'}).join('');$('cinta').innerHTML=l+l;
+  var chip=function(x){var img='<img src="'+x.f+'" alt="'+x.n+'" loading="lazy">';return x.href?'<a href="'+x.href+'" target="_blank" rel="noopener">'+img+'</a>':'<div>'+img+'</div>'};
+  $('aliados').innerHTML=D.alianzas.map(chip).join('');$('integraciones').innerHTML=D.integraciones.map(chip).join('');
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  gsap.registerPlugin(ScrollTrigger);
+  var quieto=DCu.sinMovimiento;
+  if(!quieto){
+    var lenis=new Lenis({lerp:.08});lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();lenis.scrollTo(d,{duration:1.6})}})});
+  }
+  // cursor que crece sobre lo clickeable
+  var c=document.getElementById('cursor'),cx=innerWidth/2,cy=innerHeight/2,px=cx,py=cy;
+  addEventListener('pointermove',function(e){cx=e.clientX;cy=e.clientY});
+  gsap.ticker.add(function(){px+=(cx-px)*.2;py+=(cy-py)*.2;c.style.transform='translate('+px+'px,'+py+'px) translate(-50%,-50%)'});
+  document.querySelectorAll('a,.fila,.pers,.lider').forEach(function(el){el.addEventListener('pointerenter',function(){c.classList.add('grande')});el.addEventListener('pointerleave',function(){c.classList.remove('grande')})});
+  if(quieto)return;
+  // portada
+  gsap.from('.portada .mask>span',{yPercent:110,duration:1.4,stagger:.12,ease:'expo.out',delay:.15});
+  gsap.from('.portada .pie>*,.portada .eti',{y:30,opacity:0,duration:1.2,stagger:.1,ease:'expo.out',delay:.6});
+  document.querySelectorAll('.rombos path').forEach(function(p,i){var L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L});gsap.to(p,{strokeDashoffset:0,duration:2.6,delay:.4+i*.3,ease:'power2.inOut'})});
+  gsap.to('.rombos',{yPercent:40,rotate:12,ease:'none',scrollTrigger:{trigger:'.portada',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.portada h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.portada',start:'top top',end:'bottom top',scrub:true}});
+  // manifiesto: la tinta se carga palabra por palabra
+  gsap.to('.negocios .w',{color:'#16202e',stagger:.05,ease:'none',scrollTrigger:{trigger:'#manifiesto',start:'top 75%',end:'bottom 40%',scrub:true}});
+  document.querySelectorAll('.numeros b').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.v,duration:2.6,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 88%'},onUpdate:function(){b.textContent='+'+DCu.miles(o.v)}})});
+  // servicios: filas que suben
+  gsap.from('.fila',{y:60,opacity:0,stagger:.06,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.lista',start:'top 80%'}});
+  gsap.from('.uni',{y:80,opacity:0,stagger:.12,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.unidades',start:'top 80%'}});
+  gsap.from('.lider',{y:80,opacity:0,stagger:.08,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.lideres',start:'top 85%'}});
+  // columnas del equipo a distinta velocidad
+  if(innerWidth>900){[ -60,-180,-100,-240 ].forEach(function(d,i){gsap.to('.col:nth-child('+(i+1)+')',{y:d,ease:'none',scrollTrigger:{trigger:'.columnas',start:'top bottom',end:'bottom top',scrub:true}})});}
+  // cinta de clientes que acelera con el scroll
+  var pista=document.getElementById('cinta'),x=0,v=1;
+  ScrollTrigger.create({onUpdate:function(s){v=1+Math.abs(s.getVelocity())/300}});
+  gsap.ticker.add(function(){x-=v;v+=(1-v)*.05;var m=pista.scrollWidth/2;if(-x>m)x+=m;pista.style.transform='translateX('+x+'px)'});
+  // texto enorme que se desliza
+  gsap.fromTo('#enorme',{xPercent:0},{xPercent:-35,ease:'none',scrollTrigger:{trigger:'.contacto',start:'top bottom',end:'bottom bottom',scrub:true}});
+})();
+</script>
+</body>
+</html>
