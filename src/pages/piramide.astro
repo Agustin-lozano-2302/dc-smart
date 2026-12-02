@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Management — Tu rentabilidad, nuestra gestión</title>
+<meta name="description" content="Descubrí una nueva forma de gestionar tu información de manera simple, ágil y segura. Diseñamos un sistema para hacer tu experiencia más eficiente y ordenada.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style is:global>
+:root{--noche:#111820;--noche2:#1a2535;--dorado:#c9b086;--dorado2:#e1cba0;--teal:#087c85;--teal2:#4fb3bb;--texto:#f0ede8;--suave:rgba(240,237,232,.65);--papel:#f4f2ee}
+*{box-sizing:border-box}
+html{background:var(--noche)}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,sans-serif;color:var(--texto);background:var(--noche);overflow-x:hidden}
+body.trabado{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.cont{max-width:1280px;margin:0 auto;padding:0 32px}
+@media (max-width:700px){.cont{padding:0 18px}}
+.eti{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--teal2);margin:0 0 20px}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.015em}
+h2.grande{font-size:clamp(40px,5vw,72px);line-height:1.05}
+h2.grande em{font-style:normal;color:var(--dorado)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 30px;font:inherit;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s,color .25s}
+.btn-oro{background:var(--dorado);color:var(--noche)}.btn-oro:hover{background:var(--dorado2);transform:translateY(-2px)}
+.btn-linea{background:transparent;border:1px solid rgba(201,176,134,.5);color:var(--dorado)}.btn-linea:hover{background:rgba(201,176,134,.1)}
+
+/* barra */
+.barra{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+.barra.llena{background:rgba(17,24,32,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,176,134,.12)}
+.barra .cont{display:flex;align-items:center;justify-content:space-between;height:96px;gap:24px;transition:height .3s}
+.barra.llena .cont{height:76px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo span{display:flex;flex-direction:column;line-height:1}
+.logo b{font-size:17px;font-weight:600;letter-spacing:.2em;color:#f4f2ee;white-space:nowrap}
+.logo small{margin-top:6px;font-size:10px;font-weight:500;letter-spacing:.42em;color:var(--dorado)}
+.barra img{height:58px;width:auto;transition:height .3s}
+.barra.llena img{height:48px}
+@media (max-width:760px){.barra img{height:46px}.barra.llena img{height:40px}.logo{gap:10px}.logo b{font-size:13px;letter-spacing:.14em}.logo small{font-size:9px;letter-spacing:.36em}.barra .btn{padding:0 14px!important;font-size:11px}}
+.barra nav{display:flex;gap:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.barra nav a,.barra nav button{text-decoration:none;color:var(--dorado);opacity:.85;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0}
+.barra nav a:hover,.barra nav button:hover{opacity:1}
+@media (max-width:980px){.barra nav{display:none}}
+
+/* portada: más corta para que el recorrido sea ágil */
+.portada{height:200vh;position:relative}
+.portada .fijo{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.portada h1{font-size:clamp(46px,7.6vw,116px);line-height:1.02;letter-spacing:-.025em;font-weight:700;color:#f4f2ee}
+.portada h1 .oro{color:var(--dorado);font-weight:300}
+.portada .bajada{max-width:520px;font-size:18px;line-height:1.65;color:var(--suave);margin:32px 0 40px}
+.portada .acciones{display:flex;gap:16px;flex-wrap:wrap}
+.quienes{padding:110px 0 20px}
+.quienes p{font-size:clamp(24px,3vw,40px);font-weight:300;line-height:1.35;max-width:980px;margin:0;color:#f4f2ee}
+.quienes b{font-weight:400;color:var(--dorado)}
+.bajar{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:12px}
+.bajar span{width:1px;height:44px;background:linear-gradient(var(--dorado),transparent);animation:gota 1.6s infinite}
+@keyframes gota{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section.bloque{padding:130px 0;position:relative}
+.velo{background:linear-gradient(180deg,rgba(17,24,32,0),rgba(17,24,32,.9) 12%,rgba(17,24,32,.9) 88%,rgba(17,24,32,0))}
+
+/* LOCALES: protagonistas */
+.cabLocales{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.contador{text-align:right}
+.contador b{display:block;font-size:clamp(64px,8vw,128px);font-weight:300;line-height:1;color:var(--dorado);font-variant-numeric:tabular-nums}
+.contador span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+.muro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:64px;perspective:1400px}
+.local{aspect-ratio:3/2;background:#191f27;border:1px solid rgba(201,176,134,.12);display:flex;align-items:center;justify-content:center;padding:9%;position:relative;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.local img{height:auto;max-height:62%;object-fit:contain;opacity:.6;transition:opacity .3s}
+.integra .sinLogo,.aliado .sinLogo{display:none}
+.local .sinLogo{font-size:clamp(12px,1.15vw,17px);letter-spacing:.22em;text-align:center;line-height:1.5;text-transform:uppercase;color:rgba(240,237,232,.6)}
+.local small{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none}
+.local:hover small{opacity:1;transform:none}
+.local::after{content:"";position:absolute;inset:0;border:1px solid var(--dorado);opacity:0;transition:opacity .3s}
+
+.local:hover img{opacity:.95}
+.local:hover::after{opacity:1}
+@media (max-width:980px){.muro{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.muro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* INTEGRACIONES: bloque propio */
+.integ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.integ h2.grande{font-size:clamp(36px,3.8vw,56px)}
+.integ p.txt{color:var(--suave);line-height:1.7;font-size:17px;margin:24px 0 0;max-width:440px}
+.redes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.integra{aspect-ratio:1;background:#e7e5e1;border:1px solid rgba(201,176,134,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;position:relative;overflow:hidden;transition:transform .3s}
+.integra img{max-height:44%;max-width:80%;width:auto;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply;opacity:.75;transition:filter .3s,opacity .3s,transform .3s}
+.integra:hover{background:#fff}
+.integra:hover img{filter:none;opacity:1;transform:scale(1.1)}
+.integra::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--dorado));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+
+.integra:hover::before{transform:scaleX(1)}
+.aliados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:64px}
+.aliado{aspect-ratio:3/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;background:#191f27;border:1px solid rgba(201,176,134,.12);text-decoration:none;transition:border-color .3s}
+.aliado img{max-height:46%;max-width:70%;width:auto;object-fit:contain;filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.55;transition:opacity .3s}
+.aliado small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+a.aliado:hover{border-color:rgba(201,176,134,.5)}
+a.aliado:hover img{opacity:.9}
+/* logos que ya vienen sobre fondo oscuro: no se invierten */
+img[src$="arca.jpg"],img[src$="rivemus.svg"],img[src$="grupo-victum.jpg"]{filter:grayscale(1) contrast(1.4)}
+@media (max-width:760px){.aliados{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.inmo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:56px}
+.inmo .sello{width:100%;max-width:520px;height:auto;display:block}
+.inmo .txt{margin-top:28px;max-width:46ch;color:var(--suave);line-height:1.7}
+.inmo .aliados{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.inmo .aliado img{filter:none;mix-blend-mode:normal;max-height:58%;opacity:.75}
+.inmo a.aliado:hover img{opacity:1}
+.inmo .aliado .sinLogo{display:block;font-size:clamp(14px,1.3vw,19px);letter-spacing:.24em;text-transform:uppercase;color:rgba(240,237,232,.7)}
+.inmo .aliado .sinLogo+small{display:none}
+@media (max-width:900px){.inmo{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.inmo .aliados{gap:10px}.inmo .aliado{padding:12px}.inmo .aliado .sinLogo{font-size:13px;letter-spacing:.16em}.inmo .aliado small{font-size:9px;letter-spacing:.1em;white-space:nowrap}}
+@media (max-width:980px){.integ{grid-template-columns:minmax(0,1fr)}.redes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* números */
+.manifiesto p.m{font-size:clamp(28px,3.4vw,50px);font-weight:300;line-height:1.25;max-width:1100px;margin:0}
+
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:80px}
+.num{border-top:1px solid rgba(201,176,134,.3);padding-top:26px}
+.num b{display:block;font-size:clamp(44px,5.4vw,80px);font-weight:300;color:var(--dorado);font-variant-numeric:tabular-nums}
+.num span{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+@media (max-width:760px){.numeros{grid-template-columns:minmax(0,1fr)}}
+
+/* servicios horizontal (más rápido) */
+.servicios{padding:130px 0}
+.servicios .cab{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.pista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1280px;margin:0 auto;padding:0 32px}
+@media (max-width:980px){.pista{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.pista{padding:0 18px}}
+.serv{min-height:260px;padding:38px;border:1px solid rgba(79,179,187,.25);background:linear-gradient(160deg,rgba(8,124,133,.14),rgba(17,24,32,.5));display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .3s}
+.serv:hover{border-color:var(--dorado);transform:translateY(-6px)}
+.serv i{font-style:normal;font-size:13px;letter-spacing:.3em;color:var(--teal2)}
+.serv h3{font-size:28px;font-weight:300;color:#f4f2ee;margin:22px 0 14px}
+.serv p{margin:0;line-height:1.65;color:var(--suave)}
+
+/* equipo: una franja que invita a entrar */
+.franja{width:100%;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;padding:48px;border:1px solid rgba(201,176,134,.25);background:linear-gradient(120deg,rgba(201,176,134,.08),rgba(8,124,133,.08));transition:border-color .3s}
+.franja:hover{border-color:var(--dorado)}
+.caras{display:flex;align-items:center}
+.caras img,.caras .mas{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--noche);margin-left:-16px;transition:transform .3s}
+.caras img:first-child{margin-left:0}
+.franja:hover .caras img{transform:translateX(calc(var(--i) * 6px))}
+.caras .mas{display:flex;align-items:center;justify-content:center;background:var(--dorado);color:var(--noche);font-weight:600;font-size:15px}
+.franja h3{font-size:clamp(26px,3vw,40px);color:#f4f2ee}
+@media (max-width:560px){.franja{padding:28px 22px}.caras img,.caras .mas{width:48px;height:48px;margin-left:-14px}}
+.franja p{margin:8px 0 0;color:var(--suave)}
+
+/* vista del equipo (se abre aparte) */
+dialog.equipo{overscroll-behavior:contain;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(1200px 700px at 50% 0%,#22303e,#111820 65%);color:var(--texto);overflow:auto}
+dialog.equipo::backdrop{background:rgba(5,9,16,.7)}
+dialog.equipo[open]{animation:abrir .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes abrir{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.eqCab{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 32px;background:rgba(17,24,32,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,176,134,.12)}
+.cerrar{width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,176,134,.4);background:transparent;color:var(--dorado);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cerrar:hover{background:rgba(201,176,134,.12)}
+.grupoTit{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal2);margin:0 0 16px}
+.lideres{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.lider{text-align:center;width:120px}
+.lider .foto{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;overflow:hidden;border:1px solid var(--dorado)}
+.lider img{width:100%;height:100%;object-fit:cover}
+.lider b{display:block;font-weight:400;font-size:14px;color:#f4f2ee}
+.lider span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado)}
+#areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.area{padding:24px 0 28px;border-top:1px solid rgba(201,176,134,.14)}
+.area .nombre{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.area .nombre h3{font-size:20px;font-weight:400;color:#f4f2ee;line-height:1.2}
+.area .nombre span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal2)}
+.gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:16px 12px}
+.cel{margin:0;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cel .foto{aspect-ratio:1;overflow:hidden;border:1px solid rgba(201,176,134,.3);background:var(--noche2)}
+.cel img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transform-origin:50% 38%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cel:hover .foto{border-color:var(--dorado)}
+.cel:hover img{transform:scale(1.18)}
+.cel b{display:block;margin-top:8px;font-weight:400;font-size:13px;line-height:1.3;color:#f4f2ee}
+.cel span{display:block;margin-top:2px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}
+.ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:300;color:var(--dorado)}
+.cel.oculta{opacity:0}
+.cel{transform-origin:left center}
+@media (max-width:900px){#areas{grid-template-columns:minmax(0,1fr)}}
+
+/* contacto con mapa */
+.contacto{padding:150px 0 120px}
+.contGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.contacto h2{font-size:clamp(40px,4.4vw,68px);line-height:1.02}
+.contacto h2 em{font-style:normal;color:var(--dorado)}
+.datos{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px}
+.datos li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid rgba(201,176,134,.14)}
+.datos span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal2)}
+.datos a{text-decoration:none;font-size:17px;color:#f4f2ee;transition:color .2s}
+.datos a:hover{color:var(--dorado)}
+.contacto .acciones{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px}
+.mapa{position:relative;aspect-ratio:4/3.4;border:1px solid rgba(201,176,134,.3);overflow:hidden;background:var(--noche2)}
+.mapa::before{content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;box-shadow:inset 0 0 80px rgba(17,24,32,.55)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6) contrast(.92) brightness(.95)}
+.mapa .ver{position:absolute;z-index:3;left:18px;bottom:18px;min-height:44px}
+@media (max-width:900px){.contGrid{grid-template-columns:minmax(0,1fr);gap:40px}.datos li{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* footer */
+.pie{position:relative;z-index:1;background:#0d1319;border-top:1px solid rgba(201,176,134,.18);padding:80px 0 0;color:var(--suave);font-size:15px}
+.pieGrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:48px}
+.pieMarca img{height:130px;width:auto}
+.pieMarca p{margin:24px 0 0;max-width:420px;line-height:1.7}
+.pie h4{margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado)}
+.pie ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.pie li a,.pie li button{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:var(--suave);background:none;border:0;padding:0;font:inherit;cursor:pointer;transition:color .2s}
+.pie li a:hover,.pie li button:hover{color:#f4f2ee}
+.pieBase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px;padding:26px 0 32px;border-top:1px solid rgba(201,176,134,.12);font-size:13px;color:rgba(240,237,232,.45)}
+@media (max-width:900px){.pieGrid{grid-template-columns:minmax(0,1fr);gap:40px}.pieMarca img{height:84px}}
+
+.copiarMail{cursor:pointer}
+button.copiarMail:not(.btn){font:inherit;background:none;border:0;padding:0;text-align:left;color:#f4f2ee;font-size:17px;transition:color .2s}
+button.copiarMail:not(.btn):hover{color:var(--dorado)}
+.pie button.copiarMail:not(.btn){font-size:inherit;color:var(--suave)}
+.pie button.copiarMail:not(.btn):hover{color:#f4f2ee}
+.aviso{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,16px);display:flex;align-items:center;gap:10px;padding:14px 22px;background:var(--noche2);border:1px solid var(--dorado);color:#f4f2ee;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+.aviso svg{color:var(--dorado);flex:none}
+/* menú en celular */
+.menuBtn{display:none;width:48px;height:48px;align-items:center;justify-content:center;border:1px solid rgba(201,176,134,.45);background:transparent;color:var(--dorado);cursor:pointer}
+.menuBtn svg{width:22px;height:22px}
+.menuBtn .x{display:none}
+.barra.abierta .menuBtn .x{display:block}
+.barra.abierta .menuBtn .rayas{display:none}
+@media (max-width:980px){
+  .menuBtn{display:inline-flex}
+  .barra .acciones{display:flex;align-items:center;gap:10px}
+  .barra.abierta{background:var(--noche)}
+  .barra.abierta nav{display:flex;position:fixed;left:0;right:0;top:var(--alto,96px);bottom:0;flex-direction:column;gap:0;padding:24px 18px 40px;background:var(--noche);overflow:auto;font-size:15px}
+  .barra.abierta nav a,.barra.abierta nav button{display:flex;align-items:center;min-height:60px;border-bottom:1px solid rgba(201,176,134,.14);text-align:left;width:100%}
+}
+@media (max-width:560px){.barra .acciones .btn{display:none}}
+.aparece{opacity:0;transform:translateY(30px)}
+@media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none}.manifiesto .w{opacity:1}}
+
+/* pirámide: etiquetas de cada nivel */
+.niveles{position:fixed;inset:0;pointer-events:none;z-index:1}
+.niveles .tit{position:absolute;opacity:0;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--dorado);white-space:nowrap}
+.niveles .tit b{display:block;margin-top:8px;font-size:clamp(22px,2.2vw,32px);letter-spacing:0;text-transform:none;font-weight:300;color:#f4f2ee}
+.nivel{position:absolute;left:0;top:0;opacity:0;display:flex;align-items:center;gap:14px;white-space:nowrap;will-change:transform,opacity}
+.nivel::before{content:"";width:48px;height:1px;background:rgba(201,176,134,.45)}
+.nivel i{font-style:normal;font-size:11px;letter-spacing:.24em;color:var(--teal2)}
+.nivel b{font-weight:400;font-size:clamp(15px,1.3vw,19px);color:#f4f2ee}
+.nivel span{font-size:12px;color:var(--suave)}
+@media (max-width:760px){.nivel{gap:8px}.nivel::before{width:10px}.nivel span{display:none}.nivel b{font-size:13px}.niveles .tit{left:18px!important;font-size:10px}.niveles .tit b{font-size:22px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="niveles" id="niveles" aria-hidden="true">
+  <p class="tit" id="nivTit">El algoritmo de valor<b>De los datos al impacto.</b></p>
+  <p class="nivel"><i>01</i><b>Datos</b><span>la información de cada local</span></p>
+  <p class="nivel"><i>02</i><b>Procesamiento</b><span>análisis, reglas y control</span></p>
+  <p class="nivel"><i>03</i><b>Resultado</b><span>reportes e indicadores</span></p>
+  <p class="nivel"><i>04</i><b>Impacto</b><span>decisiones que mejoran el negocio</span></p>
+  <p class="nivel"><i>05</i><b>Retroalimentación</b><span>aprender y ajustar</span></p>
+</div>
+
+<header class="barra" id="barra">
+  <div class="cont">
+    <a class="logo" href="#inicio" aria-label="DC Management Estudio, inicio"><img src="/landing/isotipo-dc.png" alt=""><span><b>DC MANAGEMENT</b><small>ESTUDIO</small></span></a>
+    <nav aria-label="Principal" id="menuNav">
+      <a href="#locales">Locales</a><a href="#integraciones">Integraciones</a><a href="#servicios">Servicios</a><a href="/dc-smart">DC Smart</a><button type="button" class="abrirEquipo">Equipo</button><a href="#contacto">Contacto</a>
+    </nav>
+    <div class="acciones">
+      <a class="btn btn-oro" href="#contacto" style="min-height:44px;padding:0 22px">Hablemos</a>
+      <button type="button" class="menuBtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><svg class="rayas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="fijo">
+      <div class="cont" style="width:100%">
+        <div class="primera">
+          <p class="eti">DC Management · Estudio</p>
+          <h1><span class="l1">Tu rentabilidad,</span><br><span class="oro l2">nuestra gestión.</span></h1>
+          <p class="bajada" id="bajada"></p>
+          <div class="acciones">
+            <a class="btn btn-oro" id="wa1" target="_blank" rel="noopener">Contactanos</a>
+            <a class="btn btn-linea" href="#locales">Con quién trabajamos</a>
+          </div>
+        </div>
+      </div>
+      <div class="bajar">Deslizá<span></span></div>
+    </div>
+  </section>
+
+  <section class="velo quienes"><div class="cont"><p id="quienes"></p></div></section>
+
+  <section class="bloque velo" id="locales">
+    <div class="cont">
+      <div class="cabLocales">
+        <div>
+          <p class="eti">Locales que trabajan con nosotros</p>
+          <h2 class="grande">Negocios que<br><em>confían en nuestra gestión.</em></h2>
+        </div>
+        <div class="contador"><b id="cuentaLocales">+0</b><span>Unidades de negocio</span></div>
+      </div>
+      <div class="muro" id="muro"></div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="integraciones">
+    <div class="cont integ">
+      <div>
+        <p class="eti">Integraciones</p>
+        <h2 class="grande">Conectados con<br><em>las herramientas que ya usás.</em></h2>
+        <p class="txt">Tomamos los datos de tus sistemas de venta, facturación y e-commerce para que la información llegue sola y ordenada.</p>
+      </div>
+      <div class="redes" id="redes"></div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="alianzas">
+    <div class="cont">
+      <p class="eti">Alianzas</p>
+      <h2 class="grande">Alianzas<br><em>estratégicas.</em></h2>
+      <div class="aliados" id="aliados"></div>
+    </div>
+  </section>
+
+  <section class="bloque velo" id="inmobiliario">
+    <div class="cont">
+      <p class="eti">Asociados</p>
+      <h2 class="grande">Management<br><em>inmobiliario.</em></h2>
+      <div class="inmo">
+        <div>
+          <img class="sello" src="/images/alianzas/dc-y-100-barrios.png" alt="DC &amp; 100 Barrios, Management Inmobiliario" loading="lazy">
+          <p class="txt">Trabajamos en conjunto con 100 Barrios en el management inmobiliario.</p>
+        </div>
+        <div class="aliados" id="inmoAsociados"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque velo manifiesto" id="negocios">
+    <div class="cont">
+      <p class="eti">Negocios</p>
+      <p class="m" id="manifiesto"></p>
+      <div class="numeros" id="numeros"></div>
+    </div>
+  </section>
+
+  <section class="servicios velo" id="servicios">
+    <div class="cont cab">
+      <div><p class="eti">Servicios</p><h2 class="grande">Soluciones integrales<br><em>para tu negocio.</em></h2></div>
+    </div>
+    <div class="pista" id="pista"></div>
+  </section>
+
+
+  <section class="bloque velo" id="equipo" style="padding-top:40px">
+    <div class="cont">
+      <button type="button" class="franja abrirEquipo">
+        <span style="display:block">
+          <span class="eti" style="display:block;margin-bottom:12px">Nosotros</span>
+          <span style="display:block;font-size:clamp(26px,3vw,40px);font-weight:300;color:#f4f2ee">Las personas detrás de cada número</span>
+          <span style="display:block;margin-top:8px;color:var(--suave)" id="resumenEquipo"></span>
+        </span>
+        <span style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+          <span class="caras" id="caras"></span>
+          <span class="btn btn-oro">Conocé al equipo</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="contacto velo" id="contacto">
+    <div class="cont contGrid">
+      <div>
+        <p class="eti">Contacto</p>
+        <h2>¿Ordenamos<br><em>tu empresa?</em></h2>
+        <ul class="datos">
+          <li><span>Dirección</span><a href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Av. Luis María Campos 1161, Buenos Aires</a></li>
+          <li><span>Teléfono</span><a href="tel:+5491140863066">+54 9 11 4086-3066</a></li>
+          <li><span>Mail</span><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
+        </ul>
+        <div class="acciones">
+          <a class="btn btn-oro" id="wa2" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <button type="button" class="btn btn-linea copiarMail" data-mail="info@dcmanagement.com.ar">Copiar mail</button>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3285.5246015366292!2d-58.43991509999999!3d-34.5655903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5ddea7f088b%3A0x4c3b30348c9a1315!2sDC%20Management!5e0!3m2!1ses!2sar!4v1767678943775!5m2!1ses!2sar" title="Mapa: DC Management en Av. Luis María Campos 1161" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="btn btn-oro ver" href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <div class="pieGrid">
+      <div class="pieMarca"><img src="/landing/logo-dc-management.png" alt="DC Management Estudio"><p>Con más de dos décadas de trayectoria, ofrecemos soluciones integrales que optimizan la eficiencia y el rendimiento de las empresas.</p></div>
+      <div><h4>Navegación</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#locales">Locales</a></li><li><a href="#integraciones">Integraciones</a></li><li><a href="#servicios">Servicios</a></li><li><button type="button" class="abrirEquipo">Equipo</button></li><li><a href="/dc-smart">DC Smart</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h4>Contacto</h4><ul>
+        <li><a href="https://maps.app.goo.gl/tMC4V2xubBq2kWdJ9" target="_blank" rel="noopener">Av. Luis María Campos 1161</a></li>
+        <li><a href="tel:+5491140863066">+54 9 11 4086-3066</a></li>
+        <li><a href="https://wa.me/5491140863066" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
+      </ul></div>
+      <div><h4>Redes</h4><ul>
+        <li><a href="https://www.instagram.com/dcmanagement.ar/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/company/dcmanagement-ar/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul></div>
+    </div>
+    <div class="pieBase"><span>© <span class="anio">2026</span> DC Management. Todos los derechos reservados.</span><span>Diseñado y desarrollado por Agustín Lozano</span></div>
+  </div>
+</footer>
+
+<dialog class="equipo" id="vistaEquipo" aria-labelledby="tituloEquipo" data-lenis-prevent>
+  <div class="eqCab">
+    <h2 id="tituloEquipo" style="font-size:24px;font-weight:300;color:#f4f2ee">Nuestro equipo</h2>
+    <div style="display:flex;gap:16px;align-items:center">
+      <button type="button" class="cerrar" id="cerrarEquipo" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+  </div>
+  <div class="cont" style="padding-top:32px;padding-bottom:56px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:32px 80px;margin-bottom:28px">
+      <div><p class="grupoTit" style="text-align:center">Dirección</p><div class="lideres" id="direccion"></div></div>
+      <div><p class="grupoTit" style="text-align:center">DC Legales</p><div class="lideres" id="legales"></div></div>
+    </div>
+    <div id="areas"></div>
+  </div>
+</dialog>
+
+<script is:inline src="/landing/datos.js"></script>
+<script is:inline>
+// ---------- Contenido ----------
+(function(){
+  var D=DC,U=DCu,$=function(i){return document.getElementById(i)};
+  $('bajada').textContent=D.bajada;
+  $('quienes').innerHTML='Con <b>más de dos décadas</b> de trayectoria, ofrecemos soluciones integrales que optimizan la eficiencia y el rendimiento de las empresas.';
+  $('wa1').href=$('wa2').href=D.contacto.whatsapp;
+  document.querySelectorAll('.anio').forEach(function(a){a.textContent=new Date().getFullYear()});
+  $('cuentaLocales').dataset.v=D.numeros[0].valor;
+  // todos con el mismo peso visual: el ancho crece con la raíz de la proporción del logo
+  $('muro').innerHTML=D.clientes.map(function(c){var w=Math.min(78,32*Math.sqrt(c.p||1)*(c.k||1));return '<div class="local">'+(c.f?'<img src="'+c.f+'" alt="'+c.n+'" loading="lazy" style="width:'+w.toFixed(1)+'%">':'<span class="sinLogo">'+c.n+'</span>')+'<small>'+c.n+'</small></div>'}).join('');
+  $('redes').innerHTML=D.integraciones.map(function(x){return '<div class="integra">'+(x.f?'<img src="'+x.f+'" alt="'+x.n+'" loading="lazy">':'<span class="sinLogo">'+x.n+'</span>')+'</div>'}).join('');
+  $('aliados').innerHTML=D.alianzas.map(function(x){var c=(x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="sinLogo">'+x.n+'</span>')+'<small>'+x.n+'</small>';return x.href?'<a class="aliado" href="'+x.href+'" target="_blank" rel="noopener">'+c+'</a>':'<div class="aliado">'+c+'</div>'}).join('');
+  $('inmoAsociados').innerHTML=D.inmobiliario.map(function(x){var c=(x.f?'<img src="'+x.f+'" alt="" loading="lazy">':'<span class="sinLogo">'+x.n+'</span>')+'<small>'+x.n+'</small>';return x.href?'<a class="aliado" href="'+x.href+'" target="_blank" rel="noopener">'+c+'</a>':'<div class="aliado">'+c+'</div>'}).join('');
+  $('manifiesto').innerHTML=(D.negocios.titulo+' '+D.negocios.texto).split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  var total=D.equipo.length+D.direccion.length+D.legales.length;
+  $('numeros').innerHTML=D.numeros.slice(1).concat([{valor:total,texto:'Personas en el equipo'}]).map(function(n){return '<div class="num"><b data-v="'+n.valor+'">+0</b><span>'+n.texto+'</span></div>'}).join('');
+  $('pista').innerHTML=D.servicios.map(function(s,i){return '<article class="serv"><i>'+String(i+1).padStart(2,'0')+'</i><div><h3>'+s.t+'</h3><p>'+s.d+'</p></div></article>'}).join('');
+  // franja del equipo
+  var conFoto=D.equipo.filter(function(p){return p.f&&p.f.indexOf('/equipo/')>=0});
+  $('caras').innerHTML=conFoto.slice(0,7).map(function(p,i){return '<img src="'+p.f+'" alt="" style="--i:'+i+'">'}).join('')+'<span class="mas">+'+(total-7)+'</span>';
+  $('resumenEquipo').textContent=total+' personas entre dirección, legales, auditoría, reportería, costos, tesorería y RRHH.';
+  // vista del equipo
+  var lider=function(p){return '<div class="lider"><div class="foto"><img src="'+p.f+'" alt="'+p.n+'" loading="lazy"></div><b>'+p.n+'</b><span>'+p.r+'</span></div>'};
+  $('direccion').innerHTML=D.direccion.map(lider).join('');$('legales').innerHTML=D.legales.map(lider).join('');
+  var foto=function(p){return p.f?'<img src="'+p.f+'" alt="'+p.n+'" loading="lazy">':'<div class="ini">'+U.iniciales(p.n)+'</div>'};
+  // Agrupa por área según el puesto
+  var AREAS=[['auditoria','Auditoría',/audit/i],['datos','Datos y reportería',/report|datos/i],['costos','Costos',/cost/i],['tesoreria','Tesorería',/teso/i],['rrhh','RRHH',/rrhh|humanos/i],['gestion','Gestión y tecnología',/./]];
+  var grupos=AREAS.map(function(a){return {id:a[0],t:a[1],re:a[2],gente:[]}});
+  D.equipo.forEach(function(p){for(var k=0;k<grupos.length;k++){if(grupos[k].re.test(p.r)){grupos[k].gente.push(p);break}}});
+  grupos=grupos.filter(function(g){return g.gente.length});
+  $('areas').innerHTML=grupos.map(function(g){return '<section class="area" id="area-'+g.id+'"><div class="nombre"><h3>'+g.t+'</h3><span>'+g.gente.length+(g.gente.length===1?' persona':' personas')+'</span></div><div class="gente">'+g.gente.map(function(p){return '<figure class="cel oculta"><div class="foto">'+foto(p)+'</div><b>'+p.n+'</b><span>'+p.r+'</span></figure>'}).join('')+'</div></section>'}).join('');
+})();
+</script>
+
+<script is:inline>
+// el mail se copia al portapapeles
+(function(){
+  var aviso=document.createElement('div');aviso.className='aviso';aviso.setAttribute('role','status');
+  aviso.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span>';
+  document.body.appendChild(aviso);
+  var t=null;
+  function avisar(txt){aviso.querySelector('span').textContent=txt;aviso.classList.add('ver');clearTimeout(t);t=setTimeout(function(){aviso.classList.remove('ver')},2200)}
+  function copiar(txt){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt);
+    return new Promise(function(ok,mal){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():mal()}catch(e){mal(e)}a.remove()});
+  }
+  document.querySelectorAll('.copiarMail').forEach(function(b){b.addEventListener('click',function(){
+    copiar(b.dataset.mail).then(function(){avisar('Mail copiado: '+b.dataset.mail)},function(){avisar('No se pudo copiar. El mail es '+b.dataset.mail)});
+  })});
+})();
+</script>
+<script is:inline>
+// menú en celular
+(function(){
+  var barra=document.getElementById('barra'),btn=document.getElementById('menuBtn');
+  function poner(abrir){barra.classList.toggle('abierta',abrir);btn.setAttribute('aria-expanded',abrir);btn.setAttribute('aria-label',abrir?'Cerrar menú':'Abrir menú');barra.style.setProperty('--alto',barra.querySelector('.cont').offsetHeight+'px');document.documentElement.style.overflow=abrir?'hidden':''}
+  btn.addEventListener('click',function(){poner(!barra.classList.contains('abierta'))});
+  barra.querySelectorAll('nav a,nav button').forEach(function(a){a.addEventListener('click',function(){poner(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&barra.classList.contains('abierta'))poner(false)});
+})();
+</script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline>
+// ---------- Movimiento ----------
+(function(){
+  gsap.registerPlugin(ScrollTrigger);
+  var quieto=DCu.sinMovimiento,lenis=null;
+  if(!quieto){
+    lenis=new Lenis({lerp:.14,wheelMultiplier:1.15});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var d=document.querySelector(a.getAttribute('href'));if(d){e.preventDefault();lenis.scrollTo(d,{duration:1})}})});
+  }
+  ScrollTrigger.create({start:60,onUpdate:function(s){document.getElementById('barra').classList.toggle('llena',s.scroll()>60)}});
+
+  // portada
+  gsap.from('.portada .l1,.portada .l2,.portada .bajada,.portada .acciones,.portada .eti',{y:50,opacity:0,duration:1,stagger:.08,ease:'expo.out',delay:.1});
+  var tl=gsap.timeline({scrollTrigger:{trigger:'.portada',start:'top top',end:'bottom bottom',scrub:.5}});
+  tl.to('.primera',{opacity:0,y:-50,duration:1}).to('.bajar',{opacity:0,duration:.3},0);
+  window.__progresoPortada=0;
+  ScrollTrigger.create({trigger:'.portada',start:'top top',end:'bottom bottom',onUpdate:function(s){window.__progresoPortada=s.progress}});
+
+  // contadores
+  document.querySelectorAll('.num b,#cuentaLocales').forEach(function(b){var o={v:0};gsap.to(o,{v:+b.dataset.v,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:function(){b.textContent='+'+DCu.miles(o.v)}})});
+
+
+
+  // ----- vista del equipo -----
+  var dlg=document.getElementById('vistaEquipo');
+  document.querySelectorAll('.abrirEquipo').forEach(function(b){b.addEventListener('click',function(){dlg.showModal();document.body.classList.add('trabado');if(lenis)lenis.stop();dlg.scrollTop=0})});
+  var cerrar=function(){if(dlg.open)dlg.close()};
+  document.getElementById('cerrarEquipo').addEventListener('click',cerrar);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)cerrar()});
+  dlg.addEventListener('close',function(){document.body.classList.remove('trabado');if(lenis)lenis.start()});
+  // las tarjetas entran girando cuando su área aparece
+  var obs=new IntersectionObserver(function(es){es.forEach(function(en){
+    var g=en.target;
+    if(en.isIntersecting){
+      var cel=g.querySelectorAll('.cel.oculta');
+      if(cel.length){if(quieto){cel.forEach(function(c){c.classList.remove('oculta')})}else{cel.forEach(function(c){c.classList.remove('oculta')});gsap.fromTo(cel,{opacity:0,y:14},{opacity:1,y:0,duration:.7,stagger:.05,ease:'power2.out',clearProps:'transform,opacity'})}}
+    }
+  })},{root:dlg,rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.area').forEach(function(a){obs.observe(a)});
+})();
+</script>
+
+<script is:inline type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script is:inline type="module">
+// ---------- Escena 3D: los rombos del logo ----------
+import * as THREE from 'three';
+const canvas=document.getElementById('gl');
+const render=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+render.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const escena=new THREE.Scene();
+escena.fog=new THREE.FogExp2(0x111820,.045);
+const cam=new THREE.PerspectiveCamera(42,1,.1,100);
+cam.position.set(0,0,14);
+escena.add(new THREE.AmbientLight(0x6f8aa8,.6));
+const l1=new THREE.PointLight(0x4fb3bb,60,40);l1.position.set(6,4,8);escena.add(l1);
+const l2=new THREE.PointLight(0xc9b086,50,40);l2.position.set(-6,-3,6);escena.add(l2);
+// Pirámide: cinco rombos planos (el mismo dibujo del logo) que se achican hacia arriba.
+const grupo=new THREE.Group();escena.add(grupo);
+const colores=[0x087c85,0x2a9aa3,0x4fb3bb,0x8ad3d8,0xc9b086];
+const niveles=[];
+for(let i=0;i<5;i++){
+  const rad=3.1-i*.55,g=new THREE.Group();
+  const aro=new THREE.Mesh(new THREE.TorusGeometry(rad,.08,16,4),new THREE.MeshStandardMaterial({color:colores[i],metalness:.85,roughness:.25,emissive:colores[i],emissiveIntensity:.4}));
+  aro.rotation.x=Math.PI/2;
+  const tapa=new THREE.Mesh(new THREE.CircleGeometry(rad,4),new THREE.MeshBasicMaterial({color:colores[i],transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));
+  tapa.rotation.x=-Math.PI/2;
+  g.add(aro,tapa);g.userData.rad=rad;grupo.add(g);niveles.push(g);
+}
+// Polvo dorado
+const n=900,pos=new Float32Array(n*3);
+for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*40;pos[i*3+1]=(Math.random()-.5)*24;pos[i*3+2]=-Math.random()*40+4}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const polvo=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc9b086,size:.04,transparent:true,opacity:.55}));
+escena.add(polvo);
+let ancho=true;
+function tam(){const w=innerWidth,h=innerHeight;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();ancho=w>900}
+addEventListener('resize',tam);tam();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reloj=new THREE.Clock(),dlg=document.getElementById('vistaEquipo');
+const etiquetas=[...document.querySelectorAll('#niveles .nivel')],titulo=document.getElementById('nivTit'),capa=document.getElementById('niveles');
+const v=new THREE.Vector3(),suave=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a))),mezcla=(a,b,k)=>a+(b-a)*k;
+(function cuadro(){
+  requestAnimationFrame(cuadro);
+  if(dlg.open)return;
+  const t=reloj.getElapsedTime(),p=window.__progresoPortada||0,y=scrollY/innerHeight;
+  const k=quieto?1:suave(.05,.55,p),e=k*k*(3-2*k);
+  // al bajar: la pirámide pasa del costado al centro y los niveles se separan
+  if(ancho){grupo.position.set(mezcla(5.4,-1.6,e),mezcla(-.4,-.2,e),0);grupo.scale.setScalar(mezcla(.95,1.05,e))}
+  else{grupo.position.set(mezcla(1.6,-1.05,e),mezcla(3.4,.5,e),-2);grupo.scale.setScalar(mezcla(.6,.48,e))}
+  niveles.forEach((g,i)=>{g.position.y=(i-2)*mezcla(.55,1.05,e)});
+  if(!quieto){grupo.rotation.y=Math.sin(t*.18)*.12+mx*.06;polvo.rotation.y=t*.01}
+  cam.position.set(mx*.2,mezcla(2.2,3.2,e)-my*.1,14);cam.lookAt(0,0,0);
+  render.render(escena,cam);
+  // etiquetas: cada una junto al vértice derecho de su nivel, de abajo hacia arriba
+  etiquetas.forEach((el,i)=>{
+    const g=niveles[i];v.set(g.userData.rad,0,0);g.localToWorld(v);v.project(cam);
+    const sx=(v.x*.5+.5)*innerWidth+12,sy=(-v.y*.5+.5)*innerHeight;
+    el.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px) translateY(-50%)';
+    el.style.opacity=String(suave(.4+i*.07,.5+i*.07,p));
+  });
+  const g5=niveles[4];v.set(g5.userData.rad,0,0);g5.localToWorld(v);v.project(cam);
+  titulo.style.left=((v.x*.5+.5)*innerWidth+12)+'px';titulo.style.top=((-v.y*.5+.5)*innerHeight-110)+'px';
+  titulo.style.opacity=String(suave(.75,.9,p));
+  capa.style.opacity=String(1-suave(1.0,1.3,y));
+  canvas.style.opacity=String(Math.max(.18,1-Math.max(0,y-1.4)*.7));
+})();
+</script>
+</body>
+</html>

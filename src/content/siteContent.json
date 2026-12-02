@@ -239,7 +239,7 @@
       "team": [
         {
           "name": "Nahuel Lencinas",
-          "role": "Gestion de Costos",
+          "role": "Costos",
           "bio": "",
           "imageSrc": "/images/equipo/nahuel-lencinas.webp"
         },
@@ -251,13 +251,13 @@
         },
         {
           "name": "Anaxi Melgarejo",
-          "role": "Analista de Datos",
+          "role": "Reporting",
           "bio": "",
           "imageSrc": "/images/anaxi melgarejo - analista de datos.jpeg"
         },
         {
           "name": "Jorge Herrera",
-          "role": "Auditor",
+          "role": "Auditoría",
           "bio": "",
           "imageSrc": "/images/jorge herrera - auditor.jpeg"
         },
@@ -269,7 +269,7 @@
         },
         {
           "name": "Carolina Mora",
-          "role": "Auditora",
+          "role": "Auditoría",
           "bio": "",
           "imageSrc": "/images/equipo/carolina-mora.webp"
         },
@@ -281,7 +281,7 @@
         },
         {
           "name": "Gladys Gonzalez",
-          "role": "Recursos Humanos",
+          "role": "RRHH",
           "bio": "",
           "imageSrc": "/images/equipo/gladys-gonzalez.webp"
         },
@@ -299,13 +299,13 @@
         },
         {
           "name": "Debora Benitez",
-          "role": "Auditora",
+          "role": "Auditoría",
           "bio": "",
           "imageSrc": "/images/equipo/debora-benitez.webp"
         },
         {
           "name": "Gabriela Malachane",
-          "role": "Analista de Datos",
+          "role": "Reporting",
           "bio": "",
           "imageSrc": "/images/equipo/gabriela-malachane.webp"
         },
@@ -317,19 +317,19 @@
         },
         {
           "name": "Gabriela Crippa",
-          "role": "Reportería",
+          "role": "Reporting",
           "bio": "",
           "imageSrc": "/images/equipo/gabriela-crippa.webp"
         },
         {
           "name": "Genesis Quintero",
-          "role": "Reportería",
+          "role": "Reporting",
           "bio": "",
           "imageSrc": "/images/equipo/genesis-quintero.webp"
         },
         {
           "name": "Guadalupe Escobar",
-          "role": "Reportería",
+          "role": "Reporting",
           "bio": "",
           "imageSrc": "/images/equipo/guadalupe-escobar.webp"
         },
@@ -341,7 +341,7 @@
         },
         {
           "name": "Julio Benitez",
-          "role": "Auditoría",
+          "role": "Tesorería",
           "bio": "",
           "imageSrc": "/images/equipo/julio-benitez.webp"
         },
@@ -352,14 +352,20 @@
           "imageSrc": "/images/equipo/jacqueline-benitez.webp"
         },
         {
+          "name": "Vicky Guzmán",
+          "role": "Auditoría",
+          "bio": "",
+          "imageSrc": "/images/dc-person.png"
+        },
+        {
           "name": "Andrea Panza",
-          "role": "Responsable RRHH",
+          "role": "RRHH",
           "bio": "",
           "imageSrc": "/images/dc-person.png"
         },
         {
           "name": "Jimena Eceiza",
-          "role": "Auditoria Externa",
+          "role": "Auditoría",
           "bio": "",
           "imageSrc": "/images/dc-person.png"
         }

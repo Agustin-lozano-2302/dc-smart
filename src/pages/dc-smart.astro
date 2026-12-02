@@ -128,7 +128,7 @@ section.bloque{padding:130px 0;position:relative}
 
 /* footer */
 .pie{position:relative;z-index:1;background:#0d1319;border-top:1px solid rgba(201,176,134,.18);padding:80px 0 0;color:var(--suave);font-size:15px}
-.pieGrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:56px}
+.pieGrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:48px}
 .pieMarca img{height:130px;width:auto}
 .pieMarca p{margin:24px 0 0;max-width:420px;line-height:1.7}
 .pie h4{margin:0 0 22px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado)}
@@ -284,6 +284,10 @@ button.copiarMail:not(.btn):hover{color:var(--dorado)}
         <li><a href="https://wa.me/5491140863066" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><button type="button" class="copiarMail" data-mail="info@dcmanagement.com.ar" aria-label="Copiar el mail info@dcmanagement.com.ar">info@dcmanagement.com.ar</button></li>
       </ul></div>
+      <div><h4>Redes</h4><ul>
+        <li><a href="https://www.instagram.com/dcmanagement.ar/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/company/dcmanagement-ar/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul></div>
     </div>
     <div class="pieBase"><span>© <span class="anio">2026</span> DC Management. Todos los derechos reservados.</span><span>Diseñado y desarrollado por Agustín Lozano</span></div>
   </div>
@@ -381,7 +385,7 @@ button.copiarMail:not(.btn):hover{color:var(--dorado)}
 
   // inclinación con el mouse
   document.querySelectorAll('.uni').forEach(function(c){
-    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*10)+'deg)';c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
     c.addEventListener('pointerleave',function(){c.style.transform=''});
   });
 })();
@@ -428,13 +432,13 @@ const reloj=new THREE.Clock();
   requestAnimationFrame(cuadro);
   const t=reloj.getElapsedTime(),p=window.__progresoPortada||0,y=scrollY/innerHeight;
   if(!quieto){
-    rombos.forEach((r,i)=>{r.rotation.x=Math.sin(t*.5+i)*.25+my*.4;r.rotation.y=Math.sin(t*.45+i*.4)*.55+mx*.6});
+    rombos.forEach((r,i)=>{r.rotation.x=Math.sin(t*.5+i)*.25+my*.08;r.rotation.y=Math.sin(t*.45+i*.4)*.55+mx*.12});
     grupo.rotation.y=p*Math.PI*1.2;
     red.position.y=y*.8;red.rotation.z=Math.sin(t*.1)*.05;
     tunel.rotation.z=t*.04;
   }
   cam.position.z=14-p*22;
-  cam.position.x+=(mx*1.2-cam.position.x)*.08;cam.position.y+=(-my*.8-cam.position.y)*.08;
+  cam.position.x+=(mx*.25-cam.position.x)*.04;cam.position.y+=(-my*.15-cam.position.y)*.04;
   cam.lookAt(0,0,cam.position.z-10);
   canvas.style.opacity=String(Math.max(.22,1-Math.max(0,y-1.5)*.6));
   render.render(escena,cam);
